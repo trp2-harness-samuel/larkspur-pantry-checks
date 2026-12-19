@@ -2,11 +2,11 @@
  "helpdesk_get_ticket": [
   {
    "returns": {
-    "ticket_id": "T12345",
-    "customer": "cust-001",
-    "order_id": "O98765",
-    "channel": "email",
-    "text": "I have a question about my order.",
+    "ticket_id": "",
+    "customer": "",
+    "order_id": "",
+    "channel": "",
+    "text": "",
     "status": "open",
     "reply_count": 0,
     "merged_into": null
@@ -35,19 +35,19 @@
  "orders_get": [
   {
    "returns": {
-    "order_id": "O98765",
-    "customer": "cust-001",
-    "total": 2500,
-    "delivered_at": "2026-12-20 12:30",
-    "tz": "Europe/Dublin",
+    "order_id": "",
+    "customer": "",
+    "total": 0,
+    "delivered_at": "",
+    "tz": "",
     "final_sale": false,
     "gift_card": false,
     "address": {
-     "line1": "123 Main Street",
+     "line1": "",
      "line2": "",
-     "city": "Dublin",
-     "postal_code": "D01 ABC2",
-     "country": "IE"
+     "city": "",
+     "postcode": "",
+     "country": ""
     }
    }
   }
@@ -55,24 +55,12 @@
  "orders_get_subscription": [
   {
    "returns": {
-    "subscription_id": "S12345",
-    "customer": "cust-001",
+    "subscription_id": "",
+    "customer": "",
     "status": "active",
-    "delivery_day": "thu",
-    "allergens": [
-     "nuts",
-     "gluten"
-    ],
-    "meals": [
-     {
-      "meal_id": "M001",
-      "name": "Chicken Curry"
-     },
-     {
-      "meal_id": "M002",
-      "name": "Veggie Pasta"
-     }
-    ]
+    "delivery_day": "",
+    "allergens": [],
+    "meals": []
    }
   }
  ],
@@ -86,8 +74,8 @@
  "payments_get": [
   {
    "returns": {
-    "order_id": "O98765",
-    "paid_amount": 2500,
+    "order_id": "",
+    "paid_amount": 0,
     "refunded_amount": 0,
     "credited_amount": 0,
     "remaining_amount": 0
@@ -115,21 +103,20 @@
  "policy_read": [
   {
    "returns": {
-    "page": {
-     "title": "Allergens",
-     "updated": "2026-02-01",
-     "text": "Tell us your allergens in your account; we never pack a meal containing one of them."
-    }
+    "page_id": "",
+    "title": "",
+    "updated": "",
+    "content": ""
    }
   }
  ],
  "teamchat_get_approval": [
   {
    "returns": {
-    "approval_id": "A12345",
+    "approval_id": "",
     "status": "pending",
-    "requested_by": "teamlead",
-    "requested_at": "2026-12-19T10:00:00Z"
+    "requested_by": "",
+    "requested_at": ""
    }
   }
  ]
