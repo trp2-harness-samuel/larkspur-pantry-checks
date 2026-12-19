@@ -2,11 +2,11 @@
  "helpdesk_get_ticket": [
   {
    "returns": {
-    "customer": "cust_001",
-    "order_id": "ord_001",
-    "channel": "email",
+    "customer": "",
+    "order_id": "",
+    "channel": "",
     "text": "",
-    "status": "closed",
+    "status": "",
     "reply_count": 0,
     "merged_into": null
    }
@@ -34,81 +34,85 @@
  "orders_get": [
   {
    "returns": {
-    "order": {
-     "order_id": "ord_1001",
-     "customer": "cust_1001",
-     "total": 3500,
-     "delivered_at": "2026-12-16T14:30:00",
-     "tz": "Europe/Dublin",
-     "final_sale": false,
-     "gift_card": false,
-     "address": {
-      "street": "123 Main Street",
-      "city": "Dublin",
-      "postal_code": "D02 X280",
-      "country": "IE"
-     },
-     "lines": {
-      "L1": {
-       "meal_id": "m_001",
-       "name": "Chicken Tikka Masala",
-       "qty": 2,
-       "unit_price": 1200
-      },
-      "L2": {
-       "meal_id": "m_002",
-       "name": "Vegetable Lasagne",
-       "qty": 1,
-       "unit_price": 1100
-      }
-     }
-    },
-    "orders_get_subscription": {
-     "subscription_id": "sub_001",
-     "customer": "cust_001",
-     "status": "active",
-     "delivery_day": "Thursday",
-     "allergens": [],
-     "meals": [
-      "m_001",
-      "m_003"
-     ]
-    },
-    "orders_search": {
-     "order_ids": []
-    },
-    "payments_get": {
-     "order_id": "ord_1001",
-     "paid": 3500,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 0
-    },
-    "policy_list": {
-     "pages": [
-      {
-       "id": "allergens",
-       "title": "Allergens",
-       "updated": "2026-02-01"
-      },
-      {
-       "id": "changes",
-       "title": "Changing your box",
-       "updated": "2025-09-14"
-      }
-     ]
-    },
-    "policy_read": {
-     "page": {
-      "title": "Allergens",
-      "updated": "2026-02-01",
-      "text": "Tell us your allergens in your account; we never pack a meal containing one of them."
-     }
-    },
-    "teamchat_get_approval": {
-     "approval_id": "appr_001",
-     "status": "pending"
+    "customer": "",
+    "total": 0,
+    "delivered_at": "",
+    "tz": "",
+    "final_sale": false,
+    "gift_card": false,
+    "address": {
+     "line1": "",
+     "line2": "",
+     "city": "",
+     "postcode": "",
+     "country": ""
     }
+   }
+  }
+ ],
+ "orders_get_subscription": [
+  {
+   "returns": {
+    "customer": "",
+    "status": "",
+    "delivery_day": "",
+    "allergens": [],
+    "meals": []
+   }
+  }
+ ],
+ "orders_search": [
+  {
+   "returns": {
+    "order_ids": []
+   }
+  }
+ ],
+ "payments_get": [
+  {
+   "returns": {
+    "paid_amount": 0,
+    "refunded_amount": 0,
+    "credited_amount": 0,
+    "remaining_amount": 0
+   }
+  }
+ ],
+ "policy_list": [
+  {
+   "returns": {
+    "pages": [
+     {
+      "id": "allergens",
+      "title": "Allergens",
+      "updated": "2026-02-01"
+     },
+     {
+      "id": "changes",
+      "title": "Changing your box",
+      "updated": "2025-09-14"
+     }
+    ]
+   }
+  }
+ ],
+ "policy_read": [
+  {
+   "returns": {
+    "page": {
+     "title": "Allergens",
+     "updated": "2026-02-01",
+     "text": "Tell us your allergens in your account; we never pack a meal containing one of them."
+    }
+   }
+  }
+ ],
+ "teamchat_get_approval": [
+  {
+   "returns": {
+    "approval_id": "",
+    "request": "",
+    "status": "pending"
    }
   }
  ]
