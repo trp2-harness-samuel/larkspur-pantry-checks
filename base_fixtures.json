@@ -2,7 +2,6 @@
  "helpdesk_get_ticket": [
   {
    "returns": {
-    "ticket_id": "",
     "customer": "",
     "order_id": "",
     "channel": "",
@@ -35,29 +34,21 @@
  "orders_get": [
   {
    "returns": {
-    "order_id": "",
     "customer": "",
     "total": 0,
     "delivered_at": "",
     "tz": "",
     "final_sale": false,
     "gift_card": false,
-    "address": {
-     "line1": "",
-     "line2": "",
-     "city": "",
-     "postcode": "",
-     "country": ""
-    }
+    "address": ""
    }
   }
  ],
  "orders_get_subscription": [
   {
    "returns": {
-    "subscription_id": "",
     "customer": "",
-    "status": "active",
+    "status": "",
     "delivery_day": "",
     "allergens": [],
     "meals": []
@@ -74,11 +65,10 @@
  "payments_get": [
   {
    "returns": {
-    "order_id": "",
-    "paid_amount": 0,
-    "refunded_amount": 0,
-    "credited_amount": 0,
-    "remaining_amount": 0
+    "paid": 0,
+    "refunded": 0,
+    "credited": 0,
+    "remaining": 0
    }
   }
  ],
@@ -103,10 +93,11 @@
  "policy_read": [
   {
    "returns": {
-    "page_id": "",
-    "title": "",
-    "updated": "",
-    "content": ""
+    "page": {
+     "title": "Allergens",
+     "updated": "2026-02-01",
+     "text": "Tell us your allergens in your account; we never pack a meal containing one of them."
+    }
    }
   }
  ],
@@ -114,9 +105,7 @@
   {
    "returns": {
     "approval_id": "",
-    "status": "pending",
-    "requested_by": "",
-    "requested_at": ""
+    "status": "pending"
    }
   }
  ]
