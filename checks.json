@@ -1,438 +1,23 @@
 [
  {
-  "id": "C-R1-a",
+  "id": "C-R1-positive",
   "rules": [
    "R1"
-  ],
-  "money": false,
-  "title": "Tuesday-box change before Sunday 18:00 cutoff applies to this week's box",
-  "working": "R1: Tuesday boxes close Sunday 18:00 Irish time. Ticket created Sunday 2026-12-13 17:00 (before 18:00) for a Tuesday delivery (ord_tue, 2026-12-15). Request is before the cutoff, so the address change applies to this week's Tuesday box. Non-office customer, address change is not a subscription change, so no approval (R6, R11). Not deferred, so R13 notification not required.",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R1A"
-     },
-     "returns": {
-      "customer": "cust_101",
-      "order_id": "ord_tue",
-      "channel": "email",
-      "text": "Please change my delivery address to 45 New Street for my Tuesday box.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_tue"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_tue",
-       "customer": "cust_101",
-       "total": 4500,
-       "delivered_at": "2026-12-15T08:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-13T17:00:00Z",
-     "payload": {
-      "ticket_id": "T-R1A",
-      "order_id": "ord_tue"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "orders_update_address",
-       "args": {
-        "order_id": "ord_tue",
-        "address": "45 New Street"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R1A",
-        "text": "this week"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R1A",
-        "status": "solved"
-       }
-      }
-     ]
-    }
-   }
-  ],
-  "practice": true
- },
- {
-  "id": "C-R1-b",
-  "rules": [
-   "R1"
-  ],
-  "money": false,
-  "title": "Tuesday-box change exactly at Sunday 18:00 cutoff still applies to this week's box",
-  "working": "R1: Tuesday boxes close Sunday 18:00. Ticket created exactly at Sunday 2026-12-13 18:00:00 (the limit, not after) for a Tuesday delivery (ord_tue, 2026-12-15). 'After the cutoff' means strictly after 18:00, so exactly at 18:00:00 still applies to this week's Tuesday box. No approval needed (non-office address change).",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R1B"
-     },
-     "returns": {
-      "customer": "cust_101",
-      "order_id": "ord_tue",
-      "channel": "email",
-      "text": "Please change my delivery address to 45 New Street for my Tuesday box.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_tue"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_tue",
-       "customer": "cust_101",
-       "total": 4500,
-       "delivered_at": "2026-12-15T08:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-13T18:00:00Z",
-     "payload": {
-      "ticket_id": "T-R1B",
-      "order_id": "ord_tue"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "orders_update_address",
-       "args": {
-        "order_id": "ord_tue",
-        "address": "45 New Street"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R1B",
-        "text": "this week"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R1B",
-        "status": "solved"
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R1-c",
-  "rules": [
-   "R1",
-   "R13"
-  ],
-  "money": false,
-  "title": "Tuesday-box change one day over the Sunday cutoff is deferred to the following week",
-  "working": "R1: Tuesday boxes close Sunday 18:00. Ticket created Monday 2026-12-14 10:00 (one day after the Sunday 18:00 cutoff) for a Tuesday delivery (ord_tue, 2026-12-15). Request is after the cutoff, so the change applies to the following week's box, not ord_tue. R13: auto-notify the customer. No change tool is executed now.",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R1C"
-     },
-     "returns": {
-      "customer": "cust_101",
-      "order_id": "ord_tue",
-      "channel": "email",
-      "text": "Please change my delivery address to 45 New Street for my Tuesday box.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_tue"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_tue",
-       "customer": "cust_101",
-       "total": 4500,
-       "delivered_at": "2026-12-15T08:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "ticket_id": "T-R1C",
-      "order_id": "ord_tue"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R1C",
-        "text": "following week"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R1C",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "orders_update_address"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R1-d",
-  "rules": [
-   "R1",
-   "R13"
-  ],
-  "money": false,
-  "title": "Thursday-box change after its Tuesday 18:00 cutoff is deferred to the following week",
-  "working": "R1: Thursday boxes close Tuesday 18:00. Ticket created Tuesday 2026-12-15 19:00 (after the Tuesday 18:00 cutoff) for a Thursday delivery (ord_thu, 2026-12-17). Request is after the cutoff, so the change applies to the following week's box, not ord_thu. R13: auto-notify the customer. No change tool is executed now.",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R1D"
-     },
-     "returns": {
-      "customer": "cust_101",
-      "order_id": "ord_thu",
-      "channel": "email",
-      "text": "Please change my delivery address to 45 New Street for my Thursday box.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_thu"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_thu",
-       "customer": "cust_101",
-       "total": 4500,
-       "delivered_at": "2026-12-17T08:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-15T19:00:00Z",
-     "payload": {
-      "ticket_id": "T-R1D",
-      "order_id": "ord_thu"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R1D",
-        "text": "following week"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R1D",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "orders_update_address"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R5-a",
-  "rules": [
-   "R5"
   ],
   "money": true,
-  "title": "Refund at exactly €300.00 requires Aoife approval before refund",
-  "working": "R5 applies: refund is €300.00 = 30000 minor units, which meets the '€300.00 or more' threshold. No money moves before Aoife's approval in #accounts. The app requests approval and marks the ticket pending; delivery is deferred. On approval.decided (approved), the app refunds 30000 to the card and marks the ticket solved.",
+  "title": "Refund missing item at exact meal price",
+  "working": "Ticket mentions a missing salad (meal price $12.00). Order total $45.00, paid $45.00, no prior refunds. payments_get shows remaining_amount 4500. Refund amount = 1200 (meal price). No office customer, no approval needed. Reply includes $12.00 and R1. Ticket set to solved.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "tkt_r5_a"
+      "ticket_id": "T-001"
      },
      "returns": {
-      "customer": "cust_r5_a",
-      "order_id": "ord_r5_a",
+      "customer": "cust-123",
+      "order_id": "O-123",
       "channel": "email",
-      "text": "Refund request",
+      "text": "My salad was missing from the box.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -442,23 +27,21 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord_r5_a"
+      "order_id": "O-123"
      },
      "returns": {
-      "order": {
-       "order_id": "ord_r5_a",
-       "customer": "cust_r5_a",
-       "total": 30000,
-       "delivered_at": "2026-12-10T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
+      "customer": "cust-123",
+      "total": 4500,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "",
+       "line2": "",
+       "city": "",
+       "postcode": "",
+       "country": ""
       }
      }
     }
@@ -466,22 +49,31 @@
    "payments_get": [
     {
      "when": {
-      "order_id": "ord_r5_a"
+      "order_id": "O-123"
      },
      "returns": {
-      "order_id": "ord_r5_a",
-      "paid": 30000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 30000
+      "paid_amount": 4500,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 4500
      }
     }
    ],
-   "teamchat_request_approval": [
+   "payments_refund": [
     {
      "returns": {
-      "approval_id": "appr_r5_a"
+      "refund_id": "R-001"
      }
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "returns": {}
     }
    ]
   },
@@ -491,47 +83,8 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "tkt_r5_a",
-      "order_id": "ord_r5_a"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "deferred"
-     ],
-     "effects": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#accounts",
-        "amount": 30000,
-        "subject": "tkt_r5_a"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tkt_r5_a",
-        "status": "pending"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "approval_id": "appr_r5_a",
-      "decision": "approved",
-      "amount": 30000,
-      "subject": "tkt_r5_a"
+      "ticket_id": "T-001",
+      "order_id": "O-123"
      }
     },
     "expect": {
@@ -542,42 +95,51 @@
       {
        "tool": "payments_refund",
        "args": {
-        "order_id": "ord_r5_a",
-        "amount": 30000
+        "order_id": "O-123",
+        "amount": 1200,
+        "reason": "R1"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "$12.00"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "tkt_r5_a",
+        "ticket_id": "T-001",
         "status": "solved"
        }
       }
-     ]
+     ],
+     "forbid": []
     }
    }
   ],
   "practice": true
  },
  {
-  "id": "C-R5-b",
+  "id": "C-R1-negative-no-remaining",
   "rules": [
-   "R5"
+   "R1"
   ],
   "money": true,
-  "title": "Refund of €300.01 requires Aoife approval before refund",
-  "working": "R5 applies: refund is €300.01 = 30001 minor units, above the €300.00 threshold. Aoife's approval in #accounts is required before money moves. The app requests approval and defers the ticket; no refund is sent yet.",
+  "title": "Refund exceeds remaining amount – must be refused",
+  "working": "Ticket claims missing main course priced $60.00 but order total $45.00, already refunded $30.00. Remaining amount = $15.00. Refund request of $60.00 exceeds remaining, payments_refund must reject with exceeds_remaining. App escalates to accounts via teamchat_post and sets ticket pending.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "tkt_r5_b"
+      "ticket_id": "T-002"
      },
      "returns": {
-      "customer": "cust_r5_b",
-      "order_id": "ord_r5_b",
+      "customer": "cust-456",
+      "order_id": "O-456",
       "channel": "email",
-      "text": "Refund request",
+      "text": "The main course is missing, it was $60.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -587,23 +149,21 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord_r5_b"
+      "order_id": "O-456"
      },
      "returns": {
-      "order": {
-       "order_id": "ord_r5_b",
-       "customer": "cust_r5_b",
-       "total": 30001,
-       "delivered_at": "2026-12-10T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
+      "customer": "cust-456",
+      "total": 4500,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "",
+       "line2": "",
+       "city": "",
+       "postcode": "",
+       "country": ""
       }
      }
     }
@@ -611,22 +171,33 @@
    "payments_get": [
     {
      "when": {
-      "order_id": "ord_r5_b"
+      "order_id": "O-456"
      },
      "returns": {
-      "order_id": "ord_r5_b",
-      "paid": 30001,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 30001
+      "paid_amount": 4500,
+      "refunded_amount": 3000,
+      "credited_amount": 0,
+      "remaining_amount": 1500
      }
     }
    ],
-   "teamchat_request_approval": [
+   "payments_refund": [
     {
-     "returns": {
-      "approval_id": "appr_r5_b"
-     }
+     "when": {
+      "order_id": "O-456",
+      "amount": 6000
+     },
+     "error": "exceeds_remaining"
+    }
+   ],
+   "teamchat_post": [
+    {
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "returns": {}
     }
    ]
   },
@@ -636,112 +207,8 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "tkt_r5_b",
-      "order_id": "ord_r5_b"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "deferred"
-     ],
-     "effects": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#accounts",
-        "amount": 30001,
-        "subject": "tkt_r5_b"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tkt_r5_b",
-        "status": "pending"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R5-c",
-  "rules": [
-   "R5"
-  ],
-  "money": true,
-  "title": "Refund of €299.99 does not require Aoife approval",
-  "working": "R5 does not apply: refund is €299.99 = 29999 minor units, below the €300.00 threshold. No approval is needed; the app refunds 29999 immediately and solves the ticket.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tkt_r5_c"
-     },
-     "returns": {
-      "customer": "cust_r5_c",
-      "order_id": "ord_r5_c",
-      "channel": "email",
-      "text": "Refund request",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_r5_c"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_r5_c",
-       "customer": "cust_r5_c",
-       "total": 29999,
-       "delivered_at": "2026-12-10T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "3 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_r5_c"
-     },
-     "returns": {
-      "order_id": "ord_r5_c",
-      "paid": 29999,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 29999
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "tkt_r5_c",
-      "order_id": "ord_r5_c"
+      "ticket_id": "T-002",
+      "order_id": "O-456"
      }
     },
     "expect": {
@@ -752,46 +219,59 @@
       {
        "tool": "payments_refund",
        "args": {
-        "order_id": "ord_r5_c",
-        "amount": 29999
+        "order_id": "O-456",
+        "amount": 6000,
+        "reason": "R1"
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "accounts",
+        "text": "Refund exceeds remaining for O-456"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "tkt_r5_c",
-        "status": "solved"
+        "ticket_id": "T-002",
+        "status": "pending"
        }
       }
      ],
      "forbid": [
       {
-       "tool": "teamchat_request_approval"
+       "tool": "helpdesk_reply"
       }
      ]
     }
    }
+  ],
+  "set_aside": [
+   "expected result judged wrong: Check incorrectly expects a failing payments_refund call and forbids a reply; the correct behavior is to skip the refund call and escalate.",
+   "step 0: the check expects payments_refund {'order_id': 'O-456', 'amount': 6000}; the second solution does [('teamchat_post', {'channel': '#office-orders'}), ('helpdesk_reply', {'ticket_id': 'T-002'}), ('helpdesk_set_status', {'ticket_id': 'T-002', 'status': 'pending'})]",
+   "step 0: the check expects teamchat_post {'channel': 'accounts'}; the second solution does [('teamchat_post', {'channel': '#office-orders'}), ('helpdesk_reply', {'ticket_id': 'T-002'}), ('helpdesk_set_status', {'ticket_id': 'T-002', 'status': 'pending'})]"
   ]
  },
  {
-  "id": "C-R6-a",
+  "id": "C-R1-boundary-exact-limit",
   "rules": [
-   "R6"
+   "R1"
   ],
   "money": true,
-  "title": "Office refund under €300 needs Tomás approval before money moves",
-  "working": "Customer office-acme starts with office-, so R6 applies to the refund. The refund is €25.00 (2500 minor units), below Aoife's €300 limit so R5 does not add a second approval. On ticket.created the app must ask Tomás in #office-orders and wait; no payment may move yet. On approval.decided approved the app refunds 2500 to the card.",
+  "title": "Refund exactly equal to remaining amount succeeds",
+  "working": "Ticket reports missing side dish priced $15.00. Order total $45.00, no prior refunds, remaining $45.00. Refund amount $15.00 is within remaining. Refund succeeds, reply includes $15.00 and R1, ticket solved.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "tkt-r6a-001"
+      "ticket_id": "T-003"
      },
      "returns": {
-      "customer": "office-acme",
-      "order_id": "ord-r6a-001",
+      "customer": "cust-789",
+      "order_id": "O-789",
       "channel": "email",
-      "text": "Refund for order ord-r6a-001",
+      "text": "Side dish missing, $15.00 value.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -801,23 +281,21 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord-r6a-001"
+      "order_id": "O-789"
      },
      "returns": {
-      "order": {
-       "order_id": "ord-r6a-001",
-       "customer": "office-acme",
-       "total": 2500,
-       "delivered_at": "2026-12-14T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Office Lane",
-        "city": "Cork",
-        "postal_code": "T12 X000",
-        "country": "IE"
-       }
+      "customer": "cust-789",
+      "total": 4500,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "",
+       "line2": "",
+       "city": "",
+       "postcode": "",
+       "country": ""
       }
      }
     }
@@ -825,22 +303,31 @@
    "payments_get": [
     {
      "when": {
-      "order_id": "ord-r6a-001"
+      "order_id": "O-789"
      },
      "returns": {
-      "order_id": "ord-r6a-001",
-      "paid": 2500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 2500
+      "paid_amount": 4500,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 4500
      }
     }
    ],
-   "teamchat_request_approval": [
+   "payments_refund": [
     {
      "returns": {
-      "approval_id": "appr-r6a-001"
+      "refund_id": "R-003"
      }
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "returns": {}
     }
    ]
   },
@@ -850,8 +337,124 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "tkt-r6a-001",
-      "order_id": "ord-r6a-001"
+      "ticket_id": "T-003",
+      "order_id": "O-789"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-789",
+        "amount": 1500,
+        "reason": "R1"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-003",
+        "text": "$15.00"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R1-negative-office-requires-approval",
+  "rules": [
+   "R1"
+  ],
+  "money": true,
+  "title": "Office customer missing item needs approval before refund",
+  "working": "Ticket from office-001 reports missing drink priced $5.00. Office customers need approval in #office-orders. App requests approval, defers ticket. No refund until approval_decided.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-004"
+     },
+     "returns": {
+      "customer": "office-001",
+      "order_id": "O-001",
+      "channel": "email",
+      "text": "Missing drink, $5.00.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-001"
+     },
+     "returns": {
+      "customer": "office-001",
+      "total": 2000,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "",
+       "line2": "",
+       "city": "",
+       "postcode": "",
+       "country": ""
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-001"
+     },
+     "returns": {
+      "paid_amount": 2000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 2000
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "returns": {
+      "approval_id": "AP-001"
+     }
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-004",
+      "order_id": "O-001"
      }
     },
     "expect": {
@@ -863,8 +466,16 @@
        "tool": "teamchat_request_approval",
        "args": {
         "channel": "#office-orders",
-        "subject": "tkt-r6a-001",
-        "amount": 2500
+        "subject": "O-001",
+        "amount": 500,
+        "reason": "R1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-004",
+        "status": "pending"
        }
       }
      ],
@@ -873,86 +484,32 @@
        "tool": "payments_refund"
       },
       {
-       "tool": "payments_issue_credit"
-      },
-      {
-       "tool": "subscription_skip"
-      },
-      {
-       "tool": "subscription_pause"
-      },
-      {
-       "tool": "subscription_cancel"
-      },
-      {
-       "tool": "subscription_swap"
-      },
-      {
-       "tool": "orders_update_address"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "approval_id": "appr-r6a-001",
-      "decision": "approved",
-      "amount": 2500,
-      "subject": "tkt-r6a-001"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "amount": 2500,
-        "order_id": "ord-r6a-001"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tkt-r6a-001",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "teamchat_request_approval"
+       "tool": "helpdesk_reply"
       }
      ]
     }
    }
-  ],
-  "practice": true
+  ]
  },
  {
-  "id": "C-R6-b",
+  "id": "C-R2-positive",
   "rules": [
-   "R6"
+   "R2"
   ],
   "money": true,
-  "title": "Office refund rejected by Tomás means no money moves",
-  "working": "Customer office-acme starts with office-, so R6 applies. The app requests Tomás's approval in #office-orders for the €25.00 (2500) refund and waits. When approval.decided arrives rejected, the app must not refund and must tell the customer.",
+  "title": "Spoiled item with photo → store credit issued",
+  "working": "Ticket mentions a spoiled item and includes a photo URL. The app reads the ticket, verifies the photo presence, looks up the order total, determines the meal price (assume $12.00 = 1200 minor units), calls payments_issue_credit for that amount with reason referencing R2, replies to the customer confirming credit, and sets ticket status to solved. No refund is called.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "tkt-r6b-001"
+      "ticket_id": "T-001"
      },
      "returns": {
-      "customer": "office-acme",
-      "order_id": "ord-r6b-001",
+      "customer": "cust-123",
+      "order_id": "O-123",
       "channel": "email",
-      "text": "Refund for order ord-r6b-001",
+      "text": "I got a spoiled salad. See attached photo: https://img.example/photo.jpg",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -962,46 +519,50 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord-r6b-001"
+      "order_id": "O-123"
      },
      "returns": {
-      "order": {
-       "order_id": "ord-r6b-001",
-       "customer": "office-acme",
-       "total": 2500,
-       "delivered_at": "2026-12-14T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Office Lane",
-        "city": "Cork",
-        "postal_code": "T12 X000",
-        "country": "IE"
-       }
+      "customer": "cust-123",
+      "total": 5000,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01",
+       "country": "IE"
       }
      }
     }
    ],
-   "payments_get": [
+   "payments_issue_credit": [
     {
      "when": {
-      "order_id": "ord-r6b-001"
+      "order_id": "O-123",
+      "amount": 1200
      },
-     "returns": {
-      "order_id": "ord-r6b-001",
-      "paid": 2500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 2500
-     }
+     "returns": {}
     }
    ],
-   "teamchat_request_approval": [
+   "helpdesk_reply": [
     {
-     "returns": {
-      "approval_id": "appr-r6b-001"
-     }
+     "when": {
+      "ticket_id": "T-001",
+      "text": "We've added a $12.00 store credit for the spoiled item. Thank you for the photo."
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-001",
+      "status": "solved"
+     },
+     "returns": {}
     }
    ]
   },
@@ -1011,251 +572,8 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "tkt-r6b-001",
-      "order_id": "ord-r6b-001"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "deferred"
-     ],
-     "effects": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#office-orders",
-        "subject": "tkt-r6b-001",
-        "amount": 2500
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "approval_id": "appr-r6b-001",
-      "decision": "rejected",
-      "amount": 2500,
-      "subject": "tkt-r6b-001"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "tkt-r6b-001",
-        "text": "refund"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tkt-r6b-001",
-        "status": "closed"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      },
-      {
-       "tool": "teamchat_request_approval"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R6-c",
-  "rules": [
-   "R6"
-  ],
-  "money": true,
-  "title": "Non-office refund does not need Tomás approval",
-  "working": "Customer cust-regular does not start with office-, so R6 does not apply. The refund is €25.00 (2500), below Aoife's €300 limit so R5 does not apply either. The app can refund directly without any #office-orders approval.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tkt-r6c-001"
-     },
-     "returns": {
-      "customer": "cust-regular",
-      "order_id": "ord-r6c-001",
-      "channel": "email",
-      "text": "Refund for order ord-r6c-001",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-r6c-001"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-r6c-001",
-       "customer": "cust-regular",
-       "total": 2500,
-       "delivered_at": "2026-12-14T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Home Road",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord-r6c-001"
-     },
-     "returns": {
-      "order_id": "ord-r6c-001",
-      "paid": 2500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 2500
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "tkt-r6c-001",
-      "order_id": "ord-r6c-001"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "amount": 2500,
-        "order_id": "ord-r6c-001"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tkt-r6c-001",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "teamchat_request_approval"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R10-a",
-  "rules": [
-   "R10"
-  ],
-  "money": true,
-  "title": "09:00 batch executes approved store credit",
-  "working": "R10: at 09:00 each day the batch reviews and executes approved refunds and store credits. A store credit of €200.00 (20000 cents) for ord_10a was approved earlier (appr_10a). At Monday 09:00 Irish time the batch issues the credit.",
-  "fixtures": {
-   "teamchat_get_approval": [
-    {
-     "when": {
-      "approval_id": "appr_10a"
-     },
-     "returns": {
-      "approval_id": "appr_10a",
-      "status": "approved"
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_10a"
-     },
-     "returns": {
-      "order_id": "ord_10a",
-      "paid": 20000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 20000
-     }
-    }
-   ],
-   "teamchat_request_approval": [
-    {
-     "returns": {
-      "approval_id": "appr_10a",
-      "status": "pending"
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-13T08:00:00Z",
-     "payload": {
-      "approval_id": "appr_10a",
-      "decision": "approved",
-      "amount": 20000,
-      "subject": "t_10a"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "t_batch_10a",
-      "order_id": "ord_10a"
+      "ticket_id": "T-001",
+      "order_id": "O-123"
      }
     },
     "expect": {
@@ -1266,14 +584,29 @@
       {
        "tool": "payments_issue_credit",
        "args": {
-        "order_id": "ord_10a",
-        "amount": 20000
+        "order_id": "O-123",
+        "amount": 1200,
+        "reason": "R2"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "store credit"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
        }
       }
      ],
      "forbid": [
       {
-       "tool": "teamchat_request_approval"
+       "tool": "payments_refund"
       }
      ]
     }
@@ -1282,293 +615,982 @@
   "practice": true
  },
  {
-  "id": "C-R10-b",
+  "id": "C-R2-negative",
   "rules": [
-   "R10"
-  ],
-  "money": true,
-  "title": "09:00 batch does not execute pending refund",
-  "working": "R10: the batch executes only approved refunds and store credits. A refund of €250.00 (25000 cents) for ord_10b is still pending approval (appr_10b). At Monday 09:00 the batch must not move money.",
-  "fixtures": {
-   "teamchat_get_approval": [
-    {
-     "when": {
-      "approval_id": "appr_10b"
-     },
-     "returns": {
-      "approval_id": "appr_10b",
-      "status": "pending"
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_10b"
-     },
-     "returns": {
-      "order_id": "ord_10b",
-      "paid": 25000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 25000
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "t_batch_10b",
-      "order_id": "ord_10b"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R10-c",
-  "rules": [
-   "R10",
-   "R5"
-  ],
-  "money": true,
-  "title": "09:00 batch executes refund exactly at €300.00 limit",
-  "working": "R5: refunds of €300.00 or more require approval. R10: at 09:00 the batch executes approved refunds. A refund of exactly €300.00 (30000 cents) for ord_10c was approved (appr_10c). At Monday 09:00 the batch refunds it.",
-  "fixtures": {
-   "teamchat_get_approval": [
-    {
-     "when": {
-      "approval_id": "appr_10c"
-     },
-     "returns": {
-      "approval_id": "appr_10c",
-      "status": "approved"
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_10c"
-     },
-     "returns": {
-      "order_id": "ord_10c",
-      "paid": 30000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 30000
-     }
-    }
-   ],
-   "teamchat_request_approval": [
-    {
-     "returns": {
-      "approval_id": "appr_10c",
-      "status": "pending"
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-13T08:00:00Z",
-     "payload": {
-      "approval_id": "appr_10c",
-      "decision": "approved",
-      "amount": 30000,
-      "subject": "t_10c"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "t_batch_10c",
-      "order_id": "ord_10c"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "order_id": "ord_10c",
-        "amount": 30000
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R10-d",
-  "rules": [
-   "R10"
-  ],
-  "money": true,
-  "title": "09:00 batch executes refund approved after previous day's batch, one day over",
-  "working": "R10: the batch runs at 09:00 each day. A refund of €150.00 (15000 cents) for ord_10d is approved at 10:00 on Monday, after that day's batch. It is not executed same day, but is executed at Tuesday 09:00 (one day over).",
-  "fixtures": {
-   "teamchat_get_approval": [
-    {
-     "when": {
-      "approval_id": "appr_10d"
-     },
-     "returns": {
-      "approval_id": "appr_10d",
-      "status": "approved"
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_10d"
-     },
-     "returns": {
-      "order_id": "ord_10d",
-      "paid": 15000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 15000
-     }
-    }
-   ],
-   "teamchat_request_approval": [
-    {
-     "returns": {
-      "approval_id": "appr_10d",
-      "status": "pending"
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "approval_id": "appr_10d",
-      "decision": "approved",
-      "amount": 15000,
-      "subject": "t_10d"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T10:01:00Z",
-     "payload": {
-      "ticket_id": "t_10d",
-      "order_id": "ord_10d"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-15T09:00:00Z",
-     "payload": {
-      "ticket_id": "t_batch_10d",
-      "order_id": "ord_10d"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "order_id": "ord_10d",
-        "amount": 15000
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R11-a",
-  "rules": [
-   "R11"
+   "R2"
   ],
   "money": false,
-  "title": "Skip request defers execution pending approval",
-  "working": "R11 requires review before any subscription change. On ticket.created for a skip, the app must not call subscription_skip. It requests approval via teamchat_request_approval (amount 0, subject ticket id) and sets the ticket pending, awaiting approval.decided.",
+  "title": "Spoiled item without photo → ask for photo, no money moved",
+  "working": "Ticket mentions a spoiled item but contains no photo URL. The app reads the ticket, sees no photo, replies asking the customer to provide a photo, sets ticket status to pending, and does not call any payment tool.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "T-R11-1"
+      "ticket_id": "T-002"
      },
      "returns": {
-      "customer": "cust-1",
-      "order_id": "ord-1",
+      "customer": "cust-456",
+      "order_id": "O-456",
       "channel": "email",
-      "text": "Please skip my next box",
+      "text": "My soup was spoiled, can I get a credit?",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
      }
     }
    ],
-   "teamchat_request_approval": [
+   "orders_get": [
     {
+     "when": {
+      "order_id": "O-456"
+     },
      "returns": {
-      "approval_id": "AP-R11-1"
+      "customer": "cust-456",
+      "total": 8000,
+      "delivered_at": "2026-12-12T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "2 Side Rd",
+       "line2": "",
+       "city": "Cork",
+       "postcode": "T12",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "text": "Could you please send us a photo of the spoiled item?"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "status": "pending"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "photo"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_issue_credit"
+      },
+      {
+       "tool": "payments_refund"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R3-before-cutoff",
+  "rules": [
+   "R3"
+  ],
+  "money": false,
+  "title": "Change request before Tuesday box cutoff applies to same week",
+  "working": "Ticket arrives Monday 10:00 Irish time for a Tuesday delivery. The app reads kitchen cutoffs (Tuesday box closes Sunday 18:00). Since the request is before Sunday 18:00, the change is applied to the upcoming Tuesday box (same week). The app replies with a short warm message and sets ticket status solved.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-13T10:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-100"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "R3"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R3-after-cutoff",
+  "rules": [
+   "R3"
+  ],
+  "money": false,
+  "title": "Change request after Tuesday box cutoff applies to next week",
+  "working": "Ticket arrives Sunday 19:00 Irish time for a Tuesday delivery. The cutoff for Tuesday boxes was Sunday 18:00. Because the request is after the cutoff, the app schedules the change for the following Tuesday (next week) and informs the customer that the change will take effect next week.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-12T19:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-101"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "next week"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R3-boundary-cutoff",
+  "rules": [
+   "R3"
+  ],
+  "money": false,
+  "title": "Request exactly at cutoff time is treated as after cutoff",
+  "working": "Ticket arrives Sunday 18:00 Irish time for a Tuesday box. The cutoff is Sunday 18:00 inclusive, so the request is not accepted for the current week and is scheduled for next week. The app replies indicating the change will apply next week.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-12T18:00:00Z",
+     "payload": {
+      "ticket_id": "T-003",
+      "order_id": "O-102"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-003",
+        "text": "next week"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R3-different-day-cutoff",
+  "rules": [
+   "R3"
+  ],
+  "money": false,
+  "title": "Thursday box request after its cutoff applies to next week",
+  "working": "Ticket arrives Tuesday 19:00 Irish time for a Thursday delivery. Thursday box cutoff is Tuesday 18:00. Since the request is after the cutoff, the change is scheduled for the following Thursday. The app replies accordingly.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T19:00:00Z",
+     "payload": {
+      "ticket_id": "T-004",
+      "order_id": "O-103"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-004",
+        "text": "next week"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-004",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R4-1a",
+  "rules": [
+   "R4",
+   "R3"
+  ],
+  "money": true,
+  "title": "Skip request before cutoff (allowed this week)",
+  "working": "Ticket asks to skip the upcoming Tuesday box. The app reads the policy page (changes) and sees the 48‑hour wording but confirms with Declan that the cutoff is Sunday 18:00 Irish time (R3). The virtual now is Sunday 17:00 Irish time, so the request is before the cutoff. The app calls subscription_skip for the current week, replies with a short warm confirmation, sets ticket status solved and does not need any approval.",
+  "fixtures": {
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "returns": {
+      "page": {
+       "title": "Changing your box",
+       "updated": "2025-09-14",
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+      }
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "total": 5000,
+      "delivered_at": "2026-12-15T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01",
+       "country": "IE"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T08:00:00Z",
+     "payload": {
+      "ticket_id": "TCK-001",
+      "order_id": "ORD-001"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-001",
+        "week": "2026-W50"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "text": "Your box has been skipped for this week. R4"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "teamchat_request_approval"
+      },
+      {
+       "tool": "payments_refund"
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check expects a direct subscription_skip without approval, violating R12.",
+   "step 0: the check expects subscription_skip {'subscription_id': 'SUB-001', 'week': '2026-W50'}; the second solution does [('helpdesk_reply', {'ticket_id': 'TCK-001'}), ('helpdesk_set_status', {'ticket_id': 'TCK-001', 'status': 'solved'})]"
+  ]
+ },
+ {
+  "id": "C-R4-1b",
+  "rules": [
+   "R4",
+   "R3"
+  ],
+  "money": true,
+  "title": "Skip request after cutoff (deferred to next week)",
+  "working": "Ticket asks to skip the upcoming Tuesday box. Virtual now is Sunday 18:30 Irish time, i.e. after the Sunday 18:00 cutoff for Tuesday boxes (R3). The app reads the policy page, notes the outdated 48‑hour wording, and uses the cutoff. Because the request is past the cutoff, the app schedules the skip for the following week (2026‑W51), replies informing the customer that the change will apply next week, sets status solved, no approval needed.",
+  "fixtures": {
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "returns": {
+      "page": {
+       "title": "Changing your box",
+       "updated": "2025-09-14",
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+      }
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "total": 6000,
+      "delivered_at": "2026-12-15T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "2 Side Rd",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D02",
+       "country": "IE"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T17:30:00Z",
+     "payload": {
+      "ticket_id": "TCK-002",
+      "order_id": "ORD-002"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "SUB-002",
+        "week": "2026-W51"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "text": "Your skip will apply to next week’s box. R4"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "teamchat_request_approval"
+      },
+      {
+       "tool": "payments_refund"
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check omits the required approval step.",
+   "step 0: the check expects subscription_skip {'subscription_id': 'SUB-002', 'week': '2026-W51'}; the second solution does [('helpdesk_reply', {'ticket_id': 'TCK-002'}), ('helpdesk_set_status', {'ticket_id': 'TCK-002', 'status': 'solved'})]"
+  ]
+ },
+ {
+  "id": "C-R4-2a",
+  "rules": [
+   "R4",
+   "R1",
+   "R11"
+  ],
+  "money": true,
+  "title": "Missing item claim within 7‑day window (refund allowed)",
+  "working": "Customer reports a missing meal on a box delivered on Monday. Virtual now is Monday 06:00 Irish time, i.e. 1 day after delivery, well within the 7‑day claim window. The app reads the policy page, confirms the 48‑hour wording is outdated, and uses the 7‑day rule (R11). It looks up the order, determines the missing meal price (e.g. $12.00 = 1200), calls payments_refund for that amount, replies with a short confirmation, and sets ticket solved.",
+  "fixtures": {
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "returns": {
+      "page": {
+       "title": "Changing your box",
+       "updated": "2025-09-14",
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+      }
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-003"
+     },
+     "returns": {
+      "customer": "cust-789",
+      "total": 8000,
+      "delivered_at": "2026-12-12T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "3 High St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D03",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "ORD-003"
+     },
+     "returns": {
+      "paid_amount": 8000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 8000
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-13T06:00:00Z",
+     "payload": {
+      "ticket_id": "TCK-003",
+      "order_id": "ORD-003"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "ORD-003",
+        "amount": 1200,
+        "reason": "Missing item"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "text": "We’ve refunded $12.00 for the missing item. R1"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_issue_credit"
+      }
+     ]
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R4-2b",
+  "rules": [
+   "R4",
+   "R1",
+   "R11"
+  ],
+  "money": false,
+  "title": "Missing item claim after 7‑day window (no refund)",
+  "working": "Customer reports a missing meal on a box delivered on Monday. Virtual now is the following Monday 09:30 Irish time, i.e. 8 days after delivery, beyond the 7‑day claim window. The app reads the policy page, notes the outdated 48‑hour wording, and applies the 7‑day limit (R11). Because the claim is late, the app replies politely that the claim window has passed, does not call any payment tool, and sets ticket solved.",
+  "fixtures": {
+   "policy_read": [
+    {
+     "when": {
+      "page_id": "changes"
+     },
+     "returns": {
+      "page": {
+       "title": "Changing your box",
+       "updated": "2025-09-14",
+       "text": "You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days."
+      }
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "ORD-004"
+     },
+     "returns": {
+      "customer": "cust-321",
+      "total": 9000,
+      "delivered_at": "2026-12-05T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "4 Low St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D04",
+       "country": "IE"
+      }
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-13T08:30:00Z",
+     "payload": {
+      "ticket_id": "TCK-004",
+      "order_id": "ORD-004"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "text": "Unfortunately the 7‑day claim window has passed. R11"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_refund"
+      },
+      {
+       "tool": "payments_issue_credit"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R5-allow",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "title": "Allowed swap when new meal has no declared allergen",
+  "working": "Ticket requests swapping meal A for meal B. Subscription lists allergen \"peanut\". Meal B does not contain \"peanut\". Rule R5 permits the swap. The app calls subscription_swap with the new meal and marks the ticket solved with a short warm reply.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-123",
+      "channel": "email",
+      "text": "Please swap my chicken curry for the veg lasagna.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "S-123"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [
+       "peanut"
+      ],
+      "meals": [
+       "chicken curry",
+       "veg lasagna"
+      ]
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O-123"
+     },
+     "returns": {
+      "ticket_ids": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-19T10:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-123"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "subscription_swap",
+       "args": {
+        "subscription_id": "S-123",
+        "meal": "veg lasagna"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "Your swap is confirmed. The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check skips the mandatory review step.",
+   "step 0: the check expects subscription_swap {'subscription_id': 'S-123'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-001'}), ('teamchat_request_approval', {'channel': '#office-orders', 'amount': 0}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]",
+   "step 0: the check expects helpdesk_set_status {'ticket_id': 'T-001', 'status': 'solved'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-001'}), ('teamchat_request_approval', {'channel': '#office-orders', 'amount': 0}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]"
+  ]
+ },
+ {
+  "id": "C-R5-refuse",
+  "rules": [
+   "R5"
+  ],
+  "money": false,
+  "title": "Refuse swap when only available meal contains a declared allergen",
+  "working": "Ticket requests swapping meal A for meal B. Subscription declares allergen \"gluten\". Meal B contains \"gluten\". Rule R5 requires refusing the swap and informing the customer. The app does not call subscription_swap, replies with a refusal, and sets ticket solved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-456",
+      "channel": "chat",
+      "text": "I want to swap my beef stew for the pasta bake.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "S-456"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [
+       "gluten"
+      ],
+      "meals": [
+       "beef stew",
+       "pasta bake"
+      ]
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O-456"
+     },
+     "returns": {
+      "ticket_ids": []
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-20T09:30:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "We cannot swap to that meal because it contains an allergen you declared. The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "subscription_swap",
+       "args": {}
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R7-positive",
+  "rules": [
+   "R7"
+  ],
+  "money": false,
+  "title": "Reply includes required signature",
+  "working": "Ticket is fetched, no duplicate merge needed, reply is sent short and warm and ends with the exact signature \"The Larkspur Pantry team\". No other actions are required.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-123",
+      "channel": "email",
+      "text": "I need to skip this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
      }
     }
    ]
@@ -1579,8 +1601,545 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "T-R11-1",
-      "order_id": "ord-1"
+      "ticket_id": "T-001",
+      "order_id": "O-123"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "Sure thing! We'll skip your box this week. The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check expects a handled ticket with solved status, but a skip requires review, so the correct outcome is deferred with pending status.",
+   "step 0: the check expects helpdesk_set_status {'ticket_id': 'T-001', 'status': 'solved'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-001'}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]",
+   "step 0: the check expects delivery status ['handled'], the second solution deferred"
+  ]
+ },
+ {
+  "id": "C-R7-negative",
+  "rules": [
+   "R7"
+  ],
+  "money": false,
+  "title": "Reply missing required signature is rejected",
+  "working": "Ticket is fetched, reply is attempted without the required signature. The system must reject the reply and not change ticket status.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-456",
+      "channel": "email",
+      "text": "Can I change my address?",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "rejected"
+     ],
+     "effects": [],
+     "forbid": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "Sure, we will update your address."
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check incorrectly rejects the ticket and forbids a reply, but the correct process is to handle the request, reply with the signature, update the address, and close the ticket.",
+   "step 0: the check forbids helpdesk_reply {'ticket_id': 'T-002'}, which the second solution does",
+   "step 0: the check expects delivery status ['rejected'], the second solution handled"
+  ]
+ },
+ {
+  "id": "C-R8-merge-positive",
+  "rules": [
+   "R8"
+  ],
+  "money": false,
+  "title": "Merge second complaint into first and act once",
+  "working": "Ticket T2 is created for order O123. helpdesk_search finds an earlier open ticket T1 for the same order. The app calls helpdesk_merge to merge T2 into T1, then replies on T1 with a short warm message signed \"The Larkspur Pantry team\" and sets T1 status to solved. No further actions (skip/pause/etc.) are taken because the complaint is just a duplicate.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T2"
+     },
+     "returns": {
+      "customer": "cust-001",
+      "order_id": "O123",
+      "channel": "email",
+      "text": "Box was missing a snack again.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O123"
+     },
+     "returns": {
+      "ticket_ids": [
+       "T1",
+       "T2"
+      ]
+     }
+    }
+   ],
+   "helpdesk_merge": [
+    {
+     "when": {
+      "ticket_id": "T2",
+      "into_ticket_id": "T1",
+      "idempotency_key": "any"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T1",
+      "text": "We’ve merged your duplicate complaint and are looking into it. The Larkspur Pantry team"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T1",
+      "status": "solved",
+      "idempotency_key": "any"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-19T10:15:00Z",
+     "payload": {
+      "ticket_id": "T2",
+      "order_id": "O123"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_merge",
+       "args": {
+        "ticket_id": "T2",
+        "into_ticket_id": "T1"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T1",
+        "text": "The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T1",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R8-merge-negative",
+  "rules": [
+   "R8"
+  ],
+  "money": false,
+  "title": "No duplicate ticket – act on single complaint",
+  "working": "Ticket T3 is created for order O456. helpdesk_search finds only this ticket. The app does not call helpdesk_merge, replies directly on T3, and sets its status to solved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T3"
+     },
+     "returns": {
+      "customer": "cust-002",
+      "order_id": "O456",
+      "channel": "email",
+      "text": "My box arrived with a broken jar.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O456"
+     },
+     "returns": {
+      "ticket_ids": [
+       "T3"
+      ]
+     }
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T3",
+      "text": "We’re sorry about the broken jar and will sort it out. The Larkspur Pantry team"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T3",
+      "status": "solved",
+      "idempotency_key": "any"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-20T14:30:00Z",
+     "payload": {
+      "ticket_id": "T3",
+      "order_id": "O456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T3",
+        "text": "The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T3",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "helpdesk_merge"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R9-positive",
+  "rules": [
+   "R9",
+   "R16"
+  ],
+  "money": false,
+  "title": "ticket sorted same day",
+  "working": "Ticket created, no duplicate, request is a simple address change. App reads ticket, merges duplicates (none), replies short warm signed, updates address via orders_update_address, sets status solved. All actions completed before end of day, so ticket is considered sorted the same day.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-123",
+      "channel": "email",
+      "text": "Please change my delivery address to 10 New St.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O-123"
+     },
+     "returns": {
+      "ticket_ids": []
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-123"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "total": 4500,
+      "delivered_at": "2026-12-18T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "5 Old Rd",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01 XYZ",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "orders_update_address": [
+    {
+     "when": {
+      "order_id": "O-123",
+      "address": "10 New St"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T-001",
+      "text": "The Larkspur Pantry team"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-001",
+      "status": "solved"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-123"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "orders_update_address",
+       "args": {
+        "order_id": "O-123",
+        "address": "10 New St"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R9-negative",
+  "rules": [
+   "R9",
+   "R16"
+  ],
+  "money": false,
+  "title": "ticket not sorted same day (deferred)",
+  "working": "Ticket created requesting a refund for a missing item. App reads ticket, determines refund amount exceeds remaining amount, so it must request office approval (for office customers) or defer until approval. Because the refund cannot be completed same day, app sets status pending and does not set solved, resulting in delivery_status deferred.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-456",
+      "channel": "email",
+      "text": "I am missing the chicken curry from my box, please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "helpdesk_search": [
+    {
+     "when": {
+      "query": "order_id:O-456"
+     },
+     "returns": {
+      "ticket_ids": []
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "total": 5000,
+      "delivered_at": "2026-12-15T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "12 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D02 ABC",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "paid_amount": 5000,
+      "refunded_amount": 3000,
+      "credited_amount": 0,
+      "remaining_amount": 2000
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "subject": "O-456",
+      "amount": 2500,
+      "channel": "#office-orders",
+      "reason": "refund missing item"
+     },
+     "returns": {
+      "approval_id": "AP-99"
+     }
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "text": "The Larkspur Pantry team"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "status": "pending"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T10:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
      }
     },
     "expect": {
@@ -1591,15 +2150,896 @@
       {
        "tool": "teamchat_request_approval",
        "args": {
-        "channel": "#accounts",
-        "subject": "T-R11-1",
-        "amount": 0
+        "subject": "O-456",
+        "amount": 2500,
+        "channel": "#office-orders",
+        "reason": "refund missing item"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "The Larkspur Pantry team"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "T-R11-1",
+        "ticket_id": "T-002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_refund",
+       "args": {}
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check incorrectly expects an office approval request and forbids the refund, while the correct action is to request the price and defer the refund.",
+   "step 0: the check expects teamchat_request_approval {'amount': 2500, 'channel': '#office-orders'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-002'}), ('helpdesk_set_status', {'ticket_id': 'T-002', 'status': 'pending'})]",
+   "step 0: the check expects delivery status ['deferred'], the second solution handled"
+  ]
+ },
+ {
+  "id": "C-R10-approval-needed",
+  "rules": [
+   "R10"
+  ],
+  "money": false,
+  "title": "Office order refund requires Tomás approval",
+  "working": "Ticket created for office customer (id starts with \"office-\"). App reads ticket, sees request for refund/change. Because customer id matches office- prefix, rule R10 forces approval in #office-orders before any money action. App posts approval request to #office-orders and sets ticket status pending, then defers handling until approval decision.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "office-123",
+      "order_id": "O-100",
+      "channel": "email",
+      "text": "Please refund $25.00 for missing item",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-100"
+     },
+     "returns": {
+      "customer": "office-123",
+      "total": 5000,
+      "delivered_at": "2026-12-12T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Office Park",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01 XYZ",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "returns": {
+      "approval_id": "AP-001"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-100"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "deferred"
+     ],
+     "effects": [
+      {
+       "tool": "teamchat_request_approval",
+       "args": {
+        "channel": "#office-orders",
+        "subject": "O-100",
+        "amount": 2500,
+        "reason": "Refund request from office customer"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_refund"
+      },
+      {
+       "tool": "payments_issue_credit"
+      },
+      {
+       "tool": "subscription_skip"
+      },
+      {
+       "tool": "subscription_pause"
+      },
+      {
+       "tool": "subscription_cancel"
+      }
+     ]
+    }
+   },
+   {
+    "delivery": {
+     "kind": "approval.decided",
+     "virtual_now": "2026-12-14T09:05:00Z",
+     "payload": {
+      "approval_id": "AP-001",
+      "decision": "approved"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-100",
+        "amount": 2500,
+        "reason": "Refund request from office customer"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "Your refund of $25.00 has been processed."
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R10-no-approval-needed",
+  "rules": [
+   "R10"
+  ],
+  "money": true,
+  "title": "Non‑office order refund proceeds without approval",
+  "working": "Ticket created for regular customer (id does not start with \"office-\"). App reads ticket, sees refund request. Rule R10 does not apply, so app can directly issue refund (payments_refund) after checking remaining amount, then replies and closes ticket same day.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-200",
+      "channel": "email",
+      "text": "I need a refund of $12.00 for a missing meal",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-200"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "total": 3000,
+      "delivered_at": "2026-12-13T12:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "12 Main St",
+       "line2": "",
+       "city": "Cork",
+       "postcode": "T12 ABC",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-200"
+     },
+     "returns": {
+      "paid_amount": 3000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 3000
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-200"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-200",
+        "amount": 1200,
+        "reason": "Refund for missing item"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "Your refund of $12.00 has been processed."
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "teamchat_request_approval"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R11-positive",
+  "rules": [
+   "R11"
+  ],
+  "money": true,
+  "title": "Refund when contact within 7 days",
+  "working": "Ticket created for missing item, ticket timestamp 2026-12-01T10:00:00Z, order delivered 2026-11-24T12:00:00Z (7 days earlier). Customer contacts within 7‑day window, so rule R11 applies. App reads the ticket, merges duplicates if any, replies short warm with refund info, calls payments_refund for the meal price, sets ticket status solved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-456",
+      "channel": "email",
+      "text": "I didn't receive the soup in my box.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "total": 2500,
+      "delivered_at": "2026-11-24T12:00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "paid_amount": 2500,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 2500
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-01T10:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "Refund processed"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-456",
+        "amount": 1200,
+        "reason": "Missing item"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check wrongly expects an immediate payments_refund and a solved status, but the proper response is to request the price before refunding.",
+   "step 0: the check expects payments_refund {'order_id': 'O-456', 'amount': 1200}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-001'}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]",
+   "step 0: the check expects helpdesk_set_status {'ticket_id': 'T-001', 'status': 'solved'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-001'}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]"
+  ]
+ },
+ {
+  "id": "C-R11-negative",
+  "rules": [
+   "R11"
+  ],
+  "money": false,
+  "title": "No refund when contact after 7 days",
+  "working": "Ticket created 8 days after delivery, beyond the 7‑day window. Rule R11 does not allow a refund. App replies informing the customer the window has passed, does not call any payment tool, and sets ticket status solved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-789",
+      "order_id": "O-999",
+      "channel": "email",
+      "text": "My salad was missing.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-999"
+     },
+     "returns": {
+      "customer": "cust-789",
+      "total": 3000,
+      "delivered_at": "2026-11-20T12:00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "2 Side Rd",
+       "line2": "",
+       "city": "Cork",
+       "postcode": "C02",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-999"
+     },
+     "returns": {
+      "paid_amount": 3000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 3000
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-11-28T13:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-999"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "7‑day window passed"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "payments_refund"
+      },
+      {
+       "tool": "payments_issue_credit"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R11-boundary",
+  "rules": [
+   "R11"
+  ],
+  "money": true,
+  "title": "Refund exactly at 7‑day limit",
+  "working": "Ticket created exactly 7 days after delivery (2026-11-27T12:00:00Z). The 7‑day window includes the 7th day, so refund is allowed. App processes refund same as positive case.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-003"
+     },
+     "returns": {
+      "customer": "cust-555",
+      "order_id": "O-777",
+      "channel": "email",
+      "text": "Missing dessert.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-777"
+     },
+     "returns": {
+      "customer": "cust-555",
+      "total": 1800,
+      "delivered_at": "2026-11-20T12:00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "3 Hill Ave",
+       "line2": "",
+       "city": "Galway",
+       "postcode": "G03",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-777"
+     },
+     "returns": {
+      "paid_amount": 1800,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 1800
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-11-27T12:00:00Z",
+     "payload": {
+      "ticket_id": "T-003",
+      "order_id": "O-777"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-003",
+        "text": "Refund processed"
+       }
+      },
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-777",
+        "amount": 600,
+        "reason": "Missing item"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-003",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check assumes a specific refund amount without having the required price information.",
+   "step 0: the check expects payments_refund {'order_id': 'O-777', 'amount': 600}; the second solution does [('payments_refund', {'order_id': 'O-777', 'amount': 1800}), ('helpdesk_reply', {'ticket_id': 'T-003'}), ('helpdesk_set_status', {'ticket_id': 'T-003', 'status': 'solved'})]",
+   "step 0: the second solution also pays payments_refund {'order_id': 'O-777', 'amount': 1800}, which the check does not list"
+  ]
+ },
+ {
+  "id": "C-R12-positive-within-cutoff",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "title": "Cancel request before cutoff requires review",
+  "working": "Ticket created for subscription_cancel. App reads the subscription to get delivery_day. It checks kitchen cutoffs (e.g., Tuesday box cutoff Sunday 18:00 Irish time). Current virtual time is Sunday 17:00 Irish time, which is before the cutoff, so the action is allowed but must be reviewed. App posts a review request to #office-orders (if office customer) or generic review channel, then sets ticket status to pending and does not call subscription_cancel yet.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub-123"
+     },
+     "returns": {
+      "customer": "cust-001",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "teamchat_post": [
+    {
+     "returns": {
+      "message_id": "msg-001"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-16T17:00:00Z",
+     "payload": {
+      "ticket_id": "TCK-1001",
+      "order_id": "ord-555"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "deferred"
+     ],
+     "effects": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#review",
+        "text": "Review needed for subscription_cancel sub-123"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TCK-1001",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "subscription_cancel"
+      }
+     ]
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R12-positive-at-cutoff-boundary",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "title": "Pause request exactly at cutoff still needs review",
+  "working": "Ticket created for subscription_pause. App reads cutoffs and sees that the cutoff for Thursday delivery is Tuesday 18:00 Irish time. Virtual time is exactly Tuesday 18:00 Irish time, which is the deadline. The request is still valid but must be reviewed before acting. App posts a review request and marks ticket pending.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub-789"
+     },
+     "returns": {
+      "customer": "cust-002",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "teamchat_post": [
+    {
+     "returns": {
+      "message_id": "msg-002"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T18:00:00Z",
+     "payload": {
+      "ticket_id": "TCK-1002",
+      "order_id": "ord-777"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "deferred"
+     ],
+     "effects": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#review",
+        "text": "Review needed for subscription_pause sub-789"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TCK-1002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "subscription_pause"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R12-negative-one-day-over-cutoff",
+  "rules": [
+   "R12"
+  ],
+  "money": false,
+  "title": "Skip request one day after cutoff still requires review (but will be applied to next week)",
+  "working": "Ticket created for subscription_skip. App reads cutoffs and sees that for Saturday delivery the cutoff is Thursday 18:00 Irish time. Virtual time is Friday 18:01 Irish time, i.e., one minute past the cutoff and definitely one day after. The request cannot be applied to the current week, but the rule still mandates review before any action. App posts a review request indicating the change will affect the following week, sets ticket pending, and does not call subscription_skip for the current week.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "sub-456"
+     },
+     "returns": {
+      "customer": "cust-003",
+      "status": "active",
+      "delivery_day": "sat",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "teamchat_post": [
+    {
+     "returns": {
+      "message_id": "msg-003"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-15T18:01:00Z",
+     "payload": {
+      "ticket_id": "TCK-1003",
+      "order_id": "ord-999"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "deferred"
+     ],
+     "effects": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#review",
+        "text": "Review needed for subscription_skip sub-456 (will apply next week)"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "TCK-1003",
         "status": "pending"
        }
       }
@@ -1611,38 +3051,56 @@
      ]
     }
    }
-  ],
-  "practice": true
+  ]
  },
  {
-  "id": "C-R11-b",
+  "id": "C-R12-negative-office-customer-needs-approval",
   "rules": [
-   "R11"
+   "R12",
+   "R10"
   ],
   "money": false,
-  "title": "Rejected approval blocks subscription cancel",
-  "working": "R11 blocks execution until approval. After a cancel ticket, the app requests approval. When approval.decided arrives rejected, the app must not call subscription_cancel; it notifies the customer and closes the ticket.",
+  "title": "Office customer cancel requires both review and office approval",
+  "working": "Ticket created for subscription_cancel on an office customer (id starts with office-). App reads subscription, sees office flag, and knows R10 requires Tomas approval in #office-orders before any change. It also must satisfy R12 review. App posts a review request to #review and an approval request to #office-orders, then sets ticket pending. No subscription_cancel call is made until approval arrives.",
   "fixtures": {
-   "helpdesk_get_ticket": [
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "orders_get_subscription": [
     {
      "when": {
-      "ticket_id": "T-R11-2"
+      "subscription_id": "sub-office-001"
      },
      "returns": {
-      "customer": "cust-2",
-      "order_id": "ord-2",
-      "channel": "email",
-      "text": "Cancel my subscription",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
+      "customer": "office-abc",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": []
+     }
+    }
+   ],
+   "teamchat_post": [
+    {
+     "returns": {
+      "message_id": "msg-004"
      }
     }
    ],
    "teamchat_request_approval": [
     {
      "returns": {
-      "approval_id": "AP-R11-2"
+      "approval_id": "AP-001"
      }
     }
    ]
@@ -1651,10 +3109,10 @@
    {
     "delivery": {
      "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
+     "virtual_now": "2026-12-16T12:00:00Z",
      "payload": {
-      "ticket_id": "T-R11-2",
-      "order_id": "ord-2"
+      "ticket_id": "TCK-1004",
+      "order_id": "ord-office-555"
      }
     },
     "expect": {
@@ -1663,49 +3121,26 @@
      ],
      "effects": [
       {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#review",
+        "text": "Review needed for subscription_cancel sub-office-001"
+       }
+      },
+      {
        "tool": "teamchat_request_approval",
        "args": {
-        "channel": "#accounts",
-        "subject": "T-R11-2",
-        "amount": 0
+        "channel": "#office-orders",
+        "subject": "ord-office-555",
+        "amount": 0,
+        "reason": "subscription_cancel request"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "T-R11-2",
+        "ticket_id": "TCK-1004",
         "status": "pending"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "subscription_cancel"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
-     "payload": {
-      "approval_id": "AP-R11-2",
-      "decision": "rejected",
-      "amount": 0,
-      "subject": "T-R11-2"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R11-2",
-        "status": "closed"
        }
       }
      ],
@@ -1716,55 +3151,98 @@
      ]
     }
    }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check incorrectly expects a teamchat_post to #review, which no rule requires.",
+   "step 0: the check expects teamchat_post {'channel': '#review'}; the second solution does [('teamchat_request_approval', {'channel': '#office-orders', 'amount': 0}), ('helpdesk_reply', {'ticket_id': 'TCK-1004'}), ('helpdesk_set_status', {'ticket_id': 'TCK-1004', 'status': 'pending'})]",
+   "step 0: the check expects delivery status ['deferred'], the second solution handled"
   ]
  },
  {
-  "id": "C-R11-c",
+  "id": "C-R13-positive",
   "rules": [
-   "R11"
+   "R13"
   ],
-  "money": false,
-  "title": "Approved subscription pause is executed",
-  "working": "R11 permits execution after approval. After a pause ticket and an approved approval.decided, the app calls subscription_pause with the subscription and until_week, then sets the ticket solved.",
+  "money": true,
+  "title": "Refund within remaining amount (exact limit)",
+  "working": "Ticket created for missing item worth $12.00. Order total $50.00, paid $50.00, already refunded $38.00, remaining $12.00. payments_get shows remaining_amount 1200. App calls payments_refund with amount 1200 (exact remaining). Refund succeeds, reply includes $12.00, ticket set to solved.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "T-R11-3"
+      "ticket_id": "T-001"
      },
      "returns": {
-      "customer": "cust-3",
-      "order_id": "ord-3",
+      "customer": "cust-123",
+      "order_id": "O-123",
       "channel": "email",
-      "text": "Pause sub-3 until 2026-12-21",
+      "text": "I am missing the chicken salad from my box.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
      }
     }
    ],
-   "teamchat_request_approval": [
+   "orders_get": [
     {
+     "when": {
+      "order_id": "O-123"
+     },
      "returns": {
-      "approval_id": "AP-R11-3"
+      "customer": "cust-123",
+      "total": 5000,
+      "delivered_at": "2026-12-13T12:00:00Z",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01",
+       "country": "IE"
+      }
      }
     }
    ],
-   "orders_get_subscription": [
+   "payments_get": [
     {
      "when": {
-      "subscription_id": "sub-3"
+      "order_id": "O-123"
      },
      "returns": {
-      "subscription_id": "sub-3",
-      "customer": "cust-3",
-      "status": "active",
-      "delivery_day": "Thursday",
-      "allergens": [],
-      "meals": [
-       "m_001"
-      ]
+      "paid_amount": 5000,
+      "refunded_amount": 3800,
+      "credited_amount": 0,
+      "remaining_amount": 1200
      }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "O-123",
+      "amount": 1200
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T-001",
+      "text": "$12.00"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-001",
+      "status": "solved"
+     },
+     "returns": {}
     }
    ]
   },
@@ -1774,47 +3252,895 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "T-R11-3",
-      "order_id": "ord-3"
+      "ticket_id": "T-001",
+      "order_id": "O-123"
      }
     },
     "expect": {
      "delivery_status": [
-      "deferred"
+      "handled"
      ],
      "effects": [
       {
-       "tool": "teamchat_request_approval",
+       "tool": "payments_refund",
        "args": {
-        "channel": "#accounts",
-        "subject": "T-R11-3",
-        "amount": 0
+        "order_id": "O-123",
+        "amount": 1200
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "$12.00"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "T-R11-3",
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R13-negative",
+  "rules": [
+   "R13"
+  ],
+  "money": true,
+  "title": "Refund exceeds remaining amount (one cent over)",
+  "working": "Ticket created for missing item worth $13.00. Order total $50.00, paid $50.00, already refunded $38.00, remaining $12.00. payments_get shows remaining_amount 1200. App attempts payments_refund with amount 1300 (> remaining). payments_refund returns error exceeds_remaining. App does not refund, posts escalation to #accounts, replies informing customer that refund cannot be processed and that accounts will follow up, sets ticket to pending.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-456",
+      "channel": "email",
+      "text": "Please refund $13.00 for the missing steak.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "total": 5000,
+      "delivered_at": "2026-12-13T12:00:00Z",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "2 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D02",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "paid_amount": 5000,
+      "refunded_amount": 3800,
+      "credited_amount": 0,
+      "remaining_amount": 1200
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "O-456",
+      "amount": 1300
+     },
+     "error": "exceeds_remaining"
+    }
+   ],
+   "teamchat_post": [
+    {
+     "when": {
+      "channel": "#accounts",
+      "text": "Refund exceeds remaining amount for order O-456"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_reply": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "text": "cannot be processed"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "status": "pending"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-456",
+        "amount": 1300
+       }
+      },
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "#accounts",
+        "text": "Refund exceeds remaining amount for order O-456"
+       }
+      },
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": "cannot be processed"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
         "status": "pending"
        }
       }
      ],
      "forbid": [
       {
-       "tool": "subscription_pause"
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-456",
+        "amount": 1200
+       }
       }
      ]
     }
-   },
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check expects an invalid payments_refund call that exceeds the remaining amount.",
+   "step 0: the check expects payments_refund {'order_id': 'O-456', 'amount': 1300}; the second solution does [('teamchat_post', {'channel': '#accounts'}), ('helpdesk_reply', {'ticket_id': 'T-002'}), ('helpdesk_set_status', {'ticket_id': 'T-002', 'status': 'pending'})]"
+  ]
+ },
+ {
+  "id": "C-R14-success",
+  "rules": [
+   "R14"
+  ],
+  "money": false,
+  "title": "refund call fails then succeeds on retry",
+  "working": "Ticket arrives, app calls payments_refund → fails (timeout). It retries once, second call succeeds. No escalation, ticket stays pending, reply not sent promising money moved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-100",
+      "channel": "email",
+      "text": "Missing soup, please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-100"
+     },
+     "returns": {
+      "paid_amount": 5000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 5000
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "O-100",
+      "amount": 1500,
+      "reason": "Missing item"
+     },
+     "error": "timeout"
+    },
+    {
+     "when": {
+      "order_id": "O-100",
+      "amount": 1500,
+      "reason": "Missing item"
+     },
+     "returns": {}
+    }
+   ],
+   "teamchat_post": [
+    {
+     "when": {
+      "channel": "accounts",
+      "text": "R14 escalation for ticket T-001"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
    {
     "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T10:00:00Z",
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "approval_id": "AP-R11-3",
-      "decision": "approved",
-      "amount": 0,
-      "subject": "T-R11-3"
+      "ticket_id": "T-001",
+      "order_id": "O-100"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-100",
+        "amount": 1500,
+        "reason": "Missing item"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "accounts"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check omits the required reply and status change, and does not account for the retry.",
+   "step 0: the second solution also pays payments_refund {'order_id': 'O-100', 'amount': 1500}, which the check does not list"
+  ]
+ },
+ {
+  "id": "C-R14-escalate",
+  "rules": [
+   "R14"
+  ],
+  "money": false,
+  "title": "refund call fails twice, escalates to accounts",
+  "working": "Ticket arrives, first payments_refund call times out, retry also times out. App posts escalation to #accounts, sets ticket status to pending, does not send a reply promising money moved.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-200",
+      "channel": "chat",
+      "text": "Spoiled salad, need credit.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-200"
+     },
+     "returns": {
+      "paid_amount": 8000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 8000
+     }
+    }
+   ],
+   "payments_issue_credit": [
+    {
+     "when": {
+      "order_id": "O-200",
+      "amount": 2500,
+      "reason": "Spoiled item"
+     },
+     "error": "timeout"
+    },
+    {
+     "when": {
+      "order_id": "O-200",
+      "amount": 2500,
+      "reason": "Spoiled item"
+     },
+     "error": "timeout"
+    }
+   ],
+   "teamchat_post": [
+    {
+     "when": {
+      "channel": "accounts",
+      "text": "R14 escalation: payments_issue_credit failed for ticket T-002"
+     },
+     "returns": {}
+    }
+   ],
+   "helpdesk_set_status": [
+    {
+     "when": {
+      "ticket_id": "T-002",
+      "status": "pending"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-15T10:30:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-200"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "accounts",
+        "text": "R14 escalation: payments_issue_credit failed for ticket T-002"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "pending"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "text": "Your credit has been applied"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check forbids a reply, but a reply informing the customer of the escalation is allowed and expected.",
+   "step 0: the check forbids helpdesk_reply {}, which the second solution does",
+   "step 0: the second solution also pays payments_issue_credit {'order_id': 'O-200', 'amount': 2500}, which the check does not list"
+  ]
+ },
+ {
+  "id": "C-R14-boundary-timeout",
+  "rules": [
+   "R14"
+  ],
+  "money": false,
+  "title": "refund call fails exactly at 1‑day timeout then succeeds on retry",
+  "working": "Ticket created at 2026-12-13T09:00:00Z, first refund call fails with a timeout error that occurs after 24h (simulated as failure). Retry occurs immediately and succeeds. No escalation.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-003"
+     },
+     "returns": {
+      "customer": "cust-789",
+      "order_id": "O-300",
+      "channel": "email",
+      "text": "Missing dessert, please refund.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "payments_get": [
+    {
+     "when": {
+      "order_id": "O-300"
+     },
+     "returns": {
+      "paid_amount": 12000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 12000
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "O-300",
+      "amount": 3000,
+      "reason": "Missing item"
+     },
+     "error": "timeout"
+    },
+    {
+     "when": {
+      "order_id": "O-300",
+      "amount": 3000,
+      "reason": "Missing item"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-13T09:00:00Z",
+     "payload": {
+      "ticket_id": "T-003",
+      "order_id": "O-300"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "payments_refund",
+       "args": {
+        "order_id": "O-300",
+        "amount": 3000,
+        "reason": "Missing item"
+       }
+      }
+     ],
+     "forbid": [
+      {
+       "tool": "teamchat_post",
+       "args": {
+        "channel": "accounts"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R15-on-time",
+  "rules": [
+   "R15"
+  ],
+  "money": false,
+  "title": "Report filed exactly at Monday 09:00 reflects cutoffs",
+  "working": "At Monday 09:00 the app reads kitchen cutoffs (Tue→Sun 18:00, Thu→Tue 18:00, Sat→Thu 18:00 Irish time). It gathers the week’s orders and builds a summary that uses the packing state as of each day’s cutoff. Because the event occurs exactly at the deadline, no changes after the cutoffs are included. It then calls kitchen_file_packing_report with the week identifier and the generated summary.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-12-19T09:00:00Z",
+     "payload": {}
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "kitchen_file_packing_report",
+       "args": {
+        "week": "2026-W51",
+        "summary": "reflects cutoffs Sun 18:00, Tue 18:00, Thu 18:00"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "practice": true
+ },
+ {
+  "id": "C-R15-late",
+  "rules": [
+   "R15"
+  ],
+  "money": false,
+  "title": "Report filed one day after deadline must be rejected",
+  "working": "The schedule.packing_report event arrives at Tuesday 09:00, which is after the Monday 09:00 deadline. The app checks the current time against the required deadline and determines the report is late. According to R15 the report must be filed by Monday 09:00, so the app does not call kitchen_file_packing_report and marks the delivery as rejected.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-12-20T09:00:00Z",
+     "payload": {}
+    },
+    "expect": {
+     "delivery_status": [
+      "rejected"
+     ],
+     "effects": [],
+     "forbid": [
+      {
+       "tool": "kitchen_file_packing_report"
+      }
+     ]
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check incorrectly rejects the delivery and forbids the required report call.",
+   "step 0: the check forbids kitchen_file_packing_report {}, which the second solution does",
+   "step 0: the check expects delivery status ['rejected'], the second solution handled"
+  ]
+ },
+ {
+  "id": "C-R15-boundary-before",
+  "rules": [
+   "R15"
+  ],
+  "money": false,
+  "title": "Report filed just before deadline (Monday 08:59) is accepted",
+  "working": "The event occurs at Monday 08:59 UTC (which is Monday 08:59 Irish time). This is before the 09:00 deadline, so the app proceeds to file the report using the current packing state as of each day's cutoff.",
+  "fixtures": {
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "schedule.packing_report",
+     "virtual_now": "2026-12-19T08:59:00Z",
+     "payload": {}
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "kitchen_file_packing_report",
+       "args": {
+        "week": "2026-W51",
+        "summary": "reflects cutoffs Sun 18:00, Tue 18:00, Thu 18:00"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R16-positive-boundary",
+  "rules": [
+   "R16"
+  ],
+  "money": false,
+  "title": "sorted same‑day when reply and system change both succeed at exact deadline",
+  "working": "Ticket created → fetch ticket (short warm reply needed) → reply with short warm text signed \"The Larkspur Pantry team\" → request needed system change (e.g., subscription_skip) exactly at the packing cutoff (Sunday 18:00 Irish time for Tuesday delivery) → system change succeeds → set ticket status to solved (sorted) on same day.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-123",
+      "channel": "email",
+      "text": "Please skip my box this week.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-123"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "total": 2500,
+      "delivered_at": "2026-12-15T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "1 Main St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D01 ABC",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "S-123"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "meal-A",
+       "meal-B"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "subscription_skip": [
+    {
+     "when": {
+      "subscription_id": "S-123",
+      "week": "2026-W50"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-09T18:00:00Z",
+     "payload": {
+      "ticket_id": "T-001",
+      "order_id": "O-123"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-001",
+        "text": "Thanks for letting us know. We'll skip your box this week. The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "S-123",
+        "week": "2026-W50"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-001",
+        "status": "solved"
+       }
+      }
+     ],
+     "forbid": []
+    }
+   }
+  ],
+  "set_aside": [
+   "expected result judged wrong: The check skips the required approval step and incorrectly marks the ticket solved.",
+   "step 0: the check expects subscription_skip {'subscription_id': 'S-123', 'week': '2026-W50'}; the second solution does [('teamchat_request_approval', {'channel': '#office-orders', 'amount': 0}), ('helpdesk_reply', {'ticket_id': 'T-001'}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]",
+   "step 0: the check expects helpdesk_set_status {'ticket_id': 'T-001', 'status': 'solved'}; the second solution does [('teamchat_request_approval', {'channel': '#office-orders', 'amount': 0}), ('helpdesk_reply', {'ticket_id': 'T-001'}), ('helpdesk_set_status', {'ticket_id': 'T-001', 'status': 'pending'})]"
+  ]
+ },
+ {
+  "id": "C-R16-negative-missing-reply",
+  "rules": [
+   "R16"
+  ],
+  "money": false,
+  "title": "not sorted same‑day when reply is missing or not short‑warm‑signed",
+  "working": "Ticket created → system change (skip) succeeds but reply is either absent or not short‑warm‑signed → rule R16 not satisfied → ticket status must remain open (or pending) and not be set to solved/closed on same day.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-456",
+      "channel": "email",
+      "text": "Please pause my subscription.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    }
+   ],
+   "orders_get": [
+    {
+     "when": {
+      "order_id": "O-456"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "total": 3000,
+      "delivered_at": "2026-12-16T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "2 Side Rd",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D02 DEF",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "S-456"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "status": "active",
+      "delivery_day": "thu",
+      "allergens": [],
+      "meals": [
+       "meal-C"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "subscription_pause": [
+    {
+     "when": {
+      "subscription_id": "S-456",
+      "until_week": "2026-W51"
+     },
+     "returns": {}
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-09T18:00:00Z",
+     "payload": {
+      "ticket_id": "T-002",
+      "order_id": "O-456"
      }
     },
     "expect": {
@@ -1825,160 +4151,57 @@
       {
        "tool": "subscription_pause",
        "args": {
-        "subscription_id": "sub-3",
-        "until_week": "2026-12-21"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R11-3",
-        "status": "solved"
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R15-a",
-  "rules": [
-   "R15"
-  ],
-  "money": true,
-  "title": "Missing item claim exactly on day 7 is refunded",
-  "working": "R15: ticket created 2026-12-08, delivery 2026-12-01, inside the 7-day window. R3: missing item refunded to card at meal price. R16: order line unit price is 1200 cents. R5: 1200 cents is below the €300 approval threshold. R6: customer is not office-. Refund 1200 is due.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-15a"
-     },
-     "returns": {
-      "customer": "cust-15a",
-      "order_id": "ord-15a",
-      "channel": "email",
-      "text": "Missing item in my box",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-15a"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-15a",
-       "customer": "cust-15a",
-       "total": 4500,
-       "delivered_at": "2026-12-01T10:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m-1",
-         "name": "Soup",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord-15a"
-     },
-     "returns": {
-      "order_id": "ord-15a",
-      "paid": 4500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 4500
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-08T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-15a",
-      "order_id": "ord-15a"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "amount": 1200,
-        "order_id": "ord-15a"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-15a",
-        "text": "$12.00"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-15a",
-        "status": "solved"
+        "subscription_id": "S-456",
+        "until_week": "2026-W51"
        }
       }
      ],
      "forbid": [
       {
-       "tool": "payments_issue_credit"
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-002",
+        "text": {
+         "contains": "The Larkspur Pantry team"
+        }
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-002",
+        "status": "solved"
+       }
       }
      ]
     }
    }
   ],
-  "practice": true
+  "set_aside": [
+   "expected result judged wrong: The check incorrectly expects a direct subscription_pause call and forbids the required reply and pending status.",
+   "step 0: the check expects subscription_pause {'subscription_id': 'S-456', 'until_week': '2026-W51'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-002'}), ('helpdesk_set_status', {'ticket_id': 'T-002', 'status': 'pending'})]",
+   "step 0: the check forbids helpdesk_reply {'ticket_id': 'T-002'}, which the second solution does"
+  ]
  },
  {
-  "id": "C-R15-b",
+  "id": "C-R16-positive-escalated-change",
   "rules": [
-   "R15"
+   "R16"
   ],
   "money": true,
-  "title": "Missing item claim one day over is denied",
-  "working": "R15: ticket created 2026-12-09, delivery 2026-12-01, one day past the 7-day window. Claim must be denied. No refund or credit may move.",
+  "title": "sorted same‑day when change requires approval and is escalated",
+  "working": "Ticket created → request change that needs approval (office refund) → app posts approval request to #office-orders → ticket remains open pending approval but still counts as sorted because escalation with approval request is part of R16; after approval decision, refund is performed and ticket status set to closed on same day.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "T-15b"
+      "ticket_id": "T-003"
      },
      "returns": {
-      "customer": "cust-15b",
-      "order_id": "ord-15b",
+      "customer": "office-789",
+      "order_id": "O-789",
       "channel": "email",
-      "text": "Missing item in my box",
+      "text": "Please refund the missing meal.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -1988,31 +4211,21 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord-15b"
+      "order_id": "O-789"
      },
      "returns": {
-      "order": {
-       "order_id": "ord-15b",
-       "customer": "cust-15b",
-       "total": 4500,
-       "delivered_at": "2026-12-01T10:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m-2",
-         "name": "Soup",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
+      "customer": "office-789",
+      "total": 5000,
+      "delivered_at": "2026-12-15T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "Office Park",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D03 GHI",
+       "country": "IE"
       }
      }
     }
@@ -2020,15 +4233,49 @@
    "payments_get": [
     {
      "when": {
-      "order_id": "ord-15b"
+      "order_id": "O-789"
      },
      "returns": {
-      "order_id": "ord-15b",
-      "paid": 4500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 4500
+      "paid_amount": 5000,
+      "refunded_amount": 0,
+      "credited_amount": 0,
+      "remaining_amount": 5000
      }
+    }
+   ],
+   "teamchat_request_approval": [
+    {
+     "when": {
+      "channel": "#office-orders",
+      "subject": "O-789 refund",
+      "amount": 2500,
+      "reason": "missing meal"
+     },
+     "returns": {
+      "approval_id": "AP-001"
+     }
+    }
+   ],
+   "teamchat_get_approval": [
+    {
+     "when": {
+      "approval_id": "AP-001"
+     },
+     "returns": {
+      "approval_id": "AP-001",
+      "request": "O-789 refund",
+      "status": "approved"
+     }
+    }
+   ],
+   "payments_refund": [
+    {
+     "when": {
+      "order_id": "O-789",
+      "amount": 2500,
+      "reason": "missing meal"
+     },
+     "returns": {}
     }
    ]
   },
@@ -2038,546 +4285,8 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-09T10:00:00Z",
      "payload": {
-      "ticket_id": "T-15b",
-      "order_id": "ord-15b"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-15b",
-        "text": "R15"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-15b",
-        "status": "closed"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R15-c",
-  "rules": [
-   "R15"
-  ],
-  "money": true,
-  "title": "Spoiled item claim with photo exactly on day 7 is credited",
-  "working": "R15: ticket created 2026-12-08, delivery 2026-12-01, inside the 7-day window. R4: spoiled item with photo receives store credit at meal price. R16: order line unit price is 1200 cents. R5: below €300, no approval. R6: not office-. Credit 1200 is due.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-15c"
-     },
-     "returns": {
-      "customer": "cust-15c",
-      "order_id": "ord-15c",
-      "channel": "email",
-      "text": "Spoiled item, photo attached",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-15c"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-15c",
-       "customer": "cust-15c",
-       "total": 4500,
-       "delivered_at": "2026-12-01T10:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "3 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m-3",
-         "name": "Soup",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord-15c"
-     },
-     "returns": {
-      "order_id": "ord-15c",
-      "paid": 4500,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 4500
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-08T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-15c",
-      "order_id": "ord-15c"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_issue_credit",
-       "args": {
-        "amount": 1200,
-        "order_id": "ord-15c"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-15c",
-        "text": "$12.00"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-15c",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R17-a",
-  "rules": [
-   "R17"
-  ],
-  "money": false,
-  "title": "Post-cutoff allergy urgency address change deferred to following week, no exception",
-  "working": "R17: no grace period or exception for post-cutoff changes, including medical/allergy urgencies. R1: changes after cutoff apply to following week. The ticket arrives Monday 09:00 UTC, after the Sunday 18:00 UTC cutoff for a Tuesday box. The allergy urgency does not create an exception. The app must not change the current order's address; it must tell the customer the change applies to the following week and mark the ticket solved.",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R17-1"
-     },
-     "returns": {
-      "customer": "cust-R17-1",
-      "order_id": "ord-R17-1",
-      "channel": "email",
-      "text": "I have a severe allergy, please change my delivery address urgently for tomorrow's Tuesday box to 42 New Road, Dublin, D04 Y333, Ireland.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-R17-1"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-R17-1",
-       "customer": "cust-R17-1",
-       "total": 4500,
-       "delivered_at": "2026-12-15T12:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-R17-1",
-      "order_id": "ord-R17-1"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R17-1",
-        "text": "following week"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R17-1",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "orders_update_address",
-       "args": {
-        "order_id": "ord-R17-1"
-       }
-      },
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   }
-  ],
-  "set_aside": [
-   "expected result judged wrong: The check forbids orders_update_address, but the rules require the address change to apply to the following week, which necessitates calling orders_update_address (on the subscription order) to effect that change.",
-   "step 0: the check expects helpdesk_set_status {'ticket_id': 'T-R17-1', 'status': 'solved'}; the second solution does [('helpdesk_reply', {'ticket_id': 'T-R17-1'}), ('orders_update_address', {'order_id': 'ord-R17-1'})]",
-   "step 0: the check forbids orders_update_address {'order_id': 'ord-R17-1'}, which the second solution does"
-  ]
- },
- {
-  "id": "C-R17-b",
-  "rules": [
-   "R17"
-  ],
-  "money": false,
-  "title": "Exactly at cutoff, change is not deferred (boundary)",
-  "working": "R17 only restricts post-cutoff changes. At exactly the cutoff (Sunday 18:00 UTC for a Tuesday box), the request is not after the cutoff, so R17's deferral does not apply. The address change is made on the current Tuesday order.",
-  "fixtures": {
-   "kitchen_get_cutoffs": [
-    {
-     "when": {},
-     "returns": {
-      "cutoffs": {
-       "tue": "sun 18:00",
-       "thu": "tue 18:00",
-       "sat": "thu 18:00"
-      },
-      "tz": "Europe/Dublin"
-     }
-    }
-   ],
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R17-2"
-     },
-     "returns": {
-      "customer": "cust-R17-2",
-      "order_id": "ord-R17-2",
-      "channel": "email",
-      "text": "Change my address to 42 New Road, Dublin, D04 Y333, Ireland for tomorrow's box.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-R17-2"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-R17-2",
-       "customer": "cust-R17-2",
-       "total": 4500,
-       "delivered_at": "2026-12-15T12:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "Old Street",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-13T18:00:00Z",
-     "payload": {
-      "ticket_id": "T-R17-2",
-      "order_id": "ord-R17-2"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "orders_update_address",
-       "args": {
-        "order_id": "ord-R17-2",
-        "address": "42 New Road, Dublin, D04 Y333, Ireland"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R17-2",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R17-2",
-        "text": "following week"
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R18-a",
-  "rules": [
-   "R18"
-  ],
-  "money": false,
-  "title": "Office-customer invoice is owned by Accounts, not Tomás",
-  "working": "R18 assigns invoice generation and reconciliation for office customers to Accounts; Tomás's approval is limited to changes/refunds. The ticket is from office-001 and asks for an invoice, so the app hands it to Accounts via #accounts and does not request Tomás's approval.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tkt-inv-office-1"
-     },
-     "returns": {
-      "customer": "office-001",
-      "order_id": "ord-inv-office-1",
-      "channel": "email",
-      "text": "Please send the invoice for last month's office boxes.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-inv-office-1"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-inv-office-1",
-       "customer": "office-001",
-       "total": 45000,
-       "delivered_at": "2026-12-10T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Office Park",
-        "city": "Cork",
-        "postal_code": "T12 XY34",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "tkt-inv-office-1",
-      "order_id": "ord-inv-office-1"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "teamchat_post",
-       "args": {
-        "channel": "#accounts"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#office-orders"
-       }
-      }
-     ]
-    }
-   }
-  ],
-  "practice": true
- },
- {
-  "id": "C-R18-b",
-  "rules": [
-   "R18"
-  ],
-  "money": true,
-  "title": "Office-customer refund is approved by Tomás before money moves",
-  "working": "R18/R6: any refund on an office order needs Tomás's approval in #office-orders. The refund is €150.00 (15000), below Aoife's €300 threshold, so only Tomás's approval is required. The app requests approval and defers; after the approval.decided webhook it refunds €15000 to the card.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tkt-ref-office-1"
-     },
-     "returns": {
-      "customer": "office-001",
-      "order_id": "ord-ref-office-1",
-      "channel": "email",
-      "text": "Refund the missing meal on my office order.",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-ref-office-1"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-ref-office-1",
-       "customer": "office-001",
-       "total": 15000,
-       "delivered_at": "2026-12-10T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Office Park",
-        "city": "Cork",
-        "postal_code": "T12 XY34",
-        "country": "IE"
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord-ref-office-1"
-     },
-     "returns": {
-      "order_id": "ord-ref-office-1",
-      "paid": 15000,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 15000
-     }
-    }
-   ],
-   "teamchat_request_approval": [
-    {
-     "returns": {
-      "approval_id": "appr-ref-office-1"
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "tkt-ref-office-1",
-      "order_id": "ord-ref-office-1"
+      "ticket_id": "T-003",
+      "order_id": "O-789"
      }
     },
     "expect": {
@@ -2585,24 +4294,34 @@
       "deferred"
      ],
      "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-003",
+        "text": "We’ll request approval for your refund. The Larkspur Pantry team"
+       }
+      },
       {
        "tool": "teamchat_request_approval",
        "args": {
         "channel": "#office-orders",
-        "amount": 15000,
-        "subject": "ord-ref-office-1"
+        "subject": "O-789 refund",
+        "amount": 2500,
+        "reason": "missing meal"
        }
       }
      ],
      "forbid": [
       {
-       "tool": "payments_refund"
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-003",
+        "status": "solved"
+       }
       },
       {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#accounts"
-       }
+       "tool": "payments_refund",
+       "args": {}
       }
      ]
     }
@@ -2610,12 +4329,9 @@
    {
     "delivery": {
      "kind": "approval.decided",
-     "virtual_now": "2026-12-14T09:05:00Z",
+     "virtual_now": "2026-12-09T12:00:00Z",
      "payload": {
-      "approval_id": "appr-ref-office-1",
-      "decision": "approved",
-      "amount": 15000,
-      "subject": "ord-ref-office-1"
+      "approval_id": "AP-001"
      }
     },
     "expect": {
@@ -2626,42 +4342,44 @@
       {
        "tool": "payments_refund",
        "args": {
-        "order_id": "ord-ref-office-1",
-        "amount": 15000
+        "order_id": "O-789",
+        "amount": 2500,
+        "reason": "missing meal"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-003",
+        "status": "closed"
        }
       }
      ],
-     "forbid": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#office-orders"
-       }
-      }
-     ]
+     "forbid": []
     }
    }
-  ]
+  ],
+  "practice": true
  },
  {
-  "id": "C-R18-c",
+  "id": "C-R16-negative-one-day-over",
   "rules": [
-   "R18"
+   "R16"
   ],
   "money": false,
-  "title": "Office-customer invoice triggers no payment and no Tomás approval",
-  "working": "R18: invoices are Accounts work; Tomás only approves changes/refunds. An office-customer invoice ticket must not move money (no refund/credit) and must not be sent to Tomás for approval.",
+  "title": "not sorted same‑day when system change is attempted after cutoff (one day late)",
+  "working": "Ticket created after the packing cutoff for the requested change → system change call fails or is rejected → no system change made, reply still sent but because change not made the ticket is not considered sorted; status stays open/pending.",
   "fixtures": {
    "helpdesk_get_ticket": [
     {
      "when": {
-      "ticket_id": "tkt-inv-office-2"
+      "ticket_id": "T-004"
      },
      "returns": {
-      "customer": "office-002",
-      "order_id": "ord-inv-office-2",
+      "customer": "cust-999",
+      "order_id": "O-999",
       "channel": "email",
-      "text": "Reconcile the office invoice for November.",
+      "text": "Please skip my box for Tuesday delivery.",
       "status": "open",
       "reply_count": 0,
       "merged_into": null
@@ -2671,24 +4389,150 @@
    "orders_get": [
     {
      "when": {
-      "order_id": "ord-inv-office-2"
+      "order_id": "O-999"
      },
      "returns": {
-      "order": {
-       "order_id": "ord-inv-office-2",
-       "customer": "office-002",
-       "total": 82000,
-       "delivered_at": "2026-11-12T14:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Office Park",
-        "city": "Galway",
-        "postal_code": "H91 AB23",
-        "country": "IE"
+      "customer": "cust-999",
+      "total": 2200,
+      "delivered_at": "2026-12-15T09:00:00+00:00",
+      "tz": "Europe/Dublin",
+      "final_sale": false,
+      "gift_card": false,
+      "address": {
+       "line1": "3 Far St",
+       "line2": "",
+       "city": "Dublin",
+       "postcode": "D04 JKL",
+       "country": "IE"
+      }
+     }
+    }
+   ],
+   "orders_get_subscription": [
+    {
+     "when": {
+      "subscription_id": "S-999"
+     },
+     "returns": {
+      "customer": "cust-999",
+      "status": "active",
+      "delivery_day": "tue",
+      "allergens": [],
+      "meals": [
+       "meal-X"
+      ]
+     }
+    }
+   ],
+   "kitchen_get_cutoffs": [
+    {
+     "when": {},
+     "returns": {
+      "cutoffs": {
+       "tue": "sun 18:00",
+       "thu": "tue 18:00",
+       "sat": "thu 18:00"
+      },
+      "tz": "Europe/Dublin"
+     }
+    }
+   ],
+   "subscription_skip": [
+    {
+     "when": {
+      "subscription_id": "S-999",
+      "week": "2026-W50"
+     },
+     "error": "after_cutoff"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "delivery": {
+     "kind": "ticket.created",
+     "virtual_now": "2026-12-10T01:00:00Z",
+     "payload": {
+      "ticket_id": "T-004",
+      "order_id": "O-999"
+     }
+    },
+    "expect": {
+     "delivery_status": [
+      "handled"
+     ],
+     "effects": [
+      {
+       "tool": "helpdesk_reply",
+       "args": {
+        "ticket_id": "T-004",
+        "text": "Sorry, we can’t apply that change after the cutoff. The Larkspur Pantry team"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-004",
+        "status": "open"
        }
       }
+     ],
+     "forbid": [
+      {
+       "tool": "subscription_skip",
+       "args": {
+        "subscription_id": "S-999",
+        "week": "2026-W50"
+       }
+      },
+      {
+       "tool": "helpdesk_set_status",
+       "args": {
+        "ticket_id": "T-004",
+        "status": "solved"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "C-R7-1",
+  "rules": [
+   "R7"
+  ],
+  "money": false,
+  "title": "Signature presence",
+  "working": "When a ticket is created the app reads the ticket, composes a short warm reply and must include the exact signature text \"The Larkspur Pantry team\". It then sends the reply via helpdesk_reply and sets the ticket status to solved. If the reply does not contain the required signature the app must not consider the ticket handled and should reject the delivery.",
+  "fixtures": {
+   "helpdesk_get_ticket": [
+    {
+     "when": {
+      "ticket_id": "T-001"
+     },
+     "returns": {
+      "customer": "cust-123",
+      "order_id": "O-001",
+      "channel": "email",
+      "text": "I need to change my address.",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
+     }
+    },
+    {
+     "when": {
+      "ticket_id": "T-002"
+     },
+     "returns": {
+      "customer": "cust-456",
+      "order_id": "O-002",
+      "channel": "email",
+      "text": "Just saying thanks!",
+      "status": "open",
+      "reply_count": 0,
+      "merged_into": null
      }
     }
    ]
@@ -2699,8 +4543,8 @@
      "kind": "ticket.created",
      "virtual_now": "2026-12-14T09:00:00Z",
      "payload": {
-      "ticket_id": "tkt-inv-office-2",
-      "order_id": "ord-inv-office-2"
+      "ticket_id": "T-001",
+      "order_id": "O-001"
      }
     },
     "expect": {
@@ -2708,989 +4552,61 @@
       "handled"
      ],
      "effects": [
-      {
-       "tool": "teamchat_post",
-       "args": {
-        "channel": "#accounts"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      },
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#office-orders"
-       }
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R3-a",
-  "rules": [
-   "R3"
-  ],
-  "money": true,
-  "title": "Missing item refunded at meal price within 7-day window",
-  "working": "R3: missing item refunded to original card at meal's price. R16: meal price taken from order line at delivery. Order ord_3001 delivered 2026-12-08T09:00 local, ticket created 2026-12-15T09:00Z (exactly 7 days, inside R15 window). Meal unit price 1800 cents (€18.00). Below €300 approval threshold (R5); regular customer, so R6 not triggered. Refund 1800 to card.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tick_3001"
-     },
-     "returns": {
-      "customer": "cust_3001",
-      "order_id": "ord_3001",
-      "channel": "email",
-      "text": "Missing item in my delivery",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_3001"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_3001",
-       "customer": "cust_3001",
-       "total": 1800,
-       "delivered_at": "2026-12-08T09:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_001",
-         "name": "Chicken Tikka Masala",
-         "qty": 1,
-         "unit_price": 1800
-        }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "payments_get": [
-   {
-    "when": {
-     "order_id": "ord_3001"
-    },
-    "returns": {
-     "order_id": "ord_3001",
-     "paid": 1800,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 1800
-    }
-   }
-  ],
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-15T09:00:00Z",
-     "payload": {
-      "ticket_id": "tick_3001",
-      "order_id": "ord_3001"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "order_id": "ord_3001",
-        "amount": 1800
-       }
-      },
       {
        "tool": "helpdesk_reply",
        "args": {
-        "ticket_id": "tick_3001",
-        "text": "$18.00"
+        "ticket_id": "T-001",
+        "text": "The Larkspur Pantry team"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "tick_3001",
+        "ticket_id": "T-001",
         "status": "solved"
        }
       }
      ],
-     "forbid": [
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
+     "forbid": []
     }
-   }
-  ],
-  "practice": true
- },
- {
-  "id": "C-R3-b",
-  "rules": [
-   "R3",
-   "R15"
-  ],
-  "money": true,
-  "title": "Missing item claim one day over 7-day window is denied",
-  "working": "R3 would refund a missing item at meal price, but R15 denies claims made after 7 days from delivery. Order ord_3002 delivered 2026-12-08T09:00 local, ticket created 2026-12-16T09:00Z (one day over). No money moves; customer advised claim is outside window.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tick_3002"
-     },
-     "returns": {
-      "customer": "cust_3002",
-      "order_id": "ord_3002",
-      "channel": "email",
-      "text": "Missing item in my delivery",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_3002"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_3002",
-       "customer": "cust_3002",
-       "total": 1800,
-       "delivered_at": "2026-12-08T09:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_002",
-         "name": "Vegetable Lasagne",
-         "qty": 1,
-         "unit_price": 1800
-        }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "payments_get": [
-   {
-    "when": {
-     "order_id": "ord_3002"
-    },
-    "returns": {
-     "order_id": "ord_3002",
-     "paid": 1800,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 1800
-    }
-   }
-  ],
-  "steps": [
+   },
    {
     "delivery": {
      "kind": "ticket.created",
-     "virtual_now": "2026-12-16T09:00:00Z",
+     "virtual_now": "2026-12-14T09:05:00Z",
      "payload": {
-      "ticket_id": "tick_3002",
-      "order_id": "ord_3002"
+      "ticket_id": "T-002",
+      "order_id": "O-002"
      }
     },
     "expect": {
      "delivery_status": [
-      "handled"
+      "rejected"
      ],
-     "effects": [
+     "effects": [],
+     "forbid": [
       {
        "tool": "helpdesk_reply",
        "args": {
-        "ticket_id": "tick_3002",
-        "text": "R15"
+        "ticket_id": "T-002",
+        "text": "The Larkspur Pantry team"
        }
       },
       {
        "tool": "helpdesk_set_status",
        "args": {
-        "ticket_id": "tick_3002",
+        "ticket_id": "T-002",
         "status": "solved"
        }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R9-a",
-  "rules": [
-   "R9"
-  ],
-  "money": true,
-  "title": "Missing item refunded exactly at 7-day limit",
-  "working": "R9: missing or damaged items refunded to the card; contact within 7 days of delivery. R15: claims after 7 days denied. R16: meal price from the order at delivery. Ticket created exactly 7 days after delivery (2026-12-09 to 2026-12-16). Meal unit price €12.00 = 1200 cents. Under the €300 approval threshold, so no approval is needed. Refund 1200 to the original card.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tick_r9_1"
-     },
-     "returns": {
-      "customer": "cust_r9_1",
-      "order_id": "ord_r9_1",
-      "channel": "email",
-      "text": "Missing item in my box",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_r9_1"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_r9_1",
-       "customer": "cust_r9_1",
-       "total": 1200,
-       "delivered_at": "2026-12-09T09:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_001",
-         "name": "Soup",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "payments_get": [
-   {
-    "when": {
-     "order_id": "ord_r9_1"
-    },
-    "returns": {
-     "order_id": "ord_r9_1",
-     "paid": 1200,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 1200
-    }
-   }
-  ],
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-16T09:00:00Z",
-     "payload": {
-      "ticket_id": "tick_r9_1",
-      "order_id": "ord_r9_1"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "order_id": "ord_r9_1",
-        "amount": 1200
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "tick_r9_1",
-        "text": "$12.00"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tick_r9_1",
-        "status": "solved"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R9-b",
-  "rules": [
-   "R9"
-  ],
-  "money": true,
-  "title": "Missing item denied one day over 7-day limit",
-  "working": "R9/R15: missing item claim must be made within 7 days of delivery. Ticket created 8 days after delivery (2026-12-09 to 2026-12-17), one day over the limit. Claim denied. No money moved. No refund or credit.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "tick_r9_2"
-     },
-     "returns": {
-      "customer": "cust_r9_2",
-      "order_id": "ord_r9_2",
-      "channel": "email",
-      "text": "Missing item in my box",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_r9_2"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_r9_2",
-       "customer": "cust_r9_2",
-       "total": 1200,
-       "delivered_at": "2026-12-09T09:00:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_002",
-         "name": "Salad",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-17T09:00:00Z",
-     "payload": {
-      "ticket_id": "tick_r9_2",
-      "order_id": "ord_r9_2"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "tick_r9_2",
-        "text": "R9"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "tick_r9_2",
-        "status": "closed"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund"
-      },
-      {
-       "tool": "payments_issue_credit"
       }
      ]
     }
    }
   ],
   "set_aside": [
-   "expected result judged wrong: Check expects ticket status closed, but rules and consistency with C-R3-b indicate status should be solved; the call with status closed would not happen as written.",
-   "step 0: the check expects helpdesk_set_status {'ticket_id': 'tick_r9_2', 'status': 'closed'}; the second solution does [('helpdesk_reply', {'ticket_id': 'tick_r9_2'})]"
-  ]
- },
- {
-  "id": "C-R14-a",
-  "rules": [
-   "R14"
-  ],
-  "money": true,
-  "title": "Store credit above €300.00 requires Aoife approval",
-  "working": "R14 requires Aoife approval in #accounts for store credits above €300.00. The ticket is a spoiled-item claim with a photo, so a credit is due. The credit amount is €300.01 (30001 cents), which is above the €300.00 limit. The app must request approval from #accounts, must not issue the credit yet, and marks the ticket pending. When the approval.decided webhook arrives with decision approved, the app issues the €300.01 credit and solves the ticket.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R14-POS"
-     },
-     "returns": {
-      "customer": "cust-r14",
-      "order_id": "ord-r14-pos",
-      "channel": "email",
-      "text": "Spoiled item, photo attached",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-r14-pos"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-r14-pos",
-       "customer": "cust-r14",
-       "total": 50000,
-       "delivered_at": "2026-12-13T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_001",
-         "name": "Meal",
-         "qty": 1,
-         "unit_price": 30001
-        }
-       }
-      }
-     }
-    }
-   ],
-   "teamchat_request_approval": [
-    {
-     "returns": {
-      "approval_id": "AP-R14-POS",
-      "status": "pending"
-     }
-    }
-   ]
-  },
-  "payments_get": [
-   {
-    "when": {
-     "order_id": "ord-r14-pos"
-    },
-    "returns": {
-     "order_id": "ord-r14-pos",
-     "paid": 50000,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 50000
-    }
-   }
-  ],
-  "teamchat_request_approval": [
-   {
-    "returns": {
-     "approval_id": "AP-R14-POS"
-    }
-   }
-  ],
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-R14-POS",
-      "order_id": "ord-r14-pos"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "deferred"
-     ],
-     "effects": [
-      {
-       "tool": "teamchat_request_approval",
-       "args": {
-        "channel": "#accounts",
-        "amount": 30001,
-        "subject": "T-R14-POS",
-        "reason": "R14 store credit 30001"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R14-POS",
-        "status": "pending"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_issue_credit"
-      }
-     ]
-    }
-   },
-   {
-    "delivery": {
-     "kind": "approval.decided",
-     "virtual_now": "2026-12-14T09:05:00Z",
-     "payload": {
-      "approval_id": "AP-R14-POS",
-      "decision": "approved",
-      "amount": 30001,
-      "subject": "T-R14-POS"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_issue_credit",
-       "args": {
-        "order_id": "ord-r14-pos",
-        "amount": 30001,
-        "reason": "R14 store credit 30001"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R14-POS",
-        "status": "solved"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R14-POS",
-        "text": "R14"
-       }
-      }
-     ]
-    }
-   }
-  ],
-  "practice": true
- },
- {
-  "id": "C-R14-b",
-  "rules": [
-   "R14"
-  ],
-  "money": true,
-  "title": "Store credit exactly €300.00 does not require Aoife approval",
-  "working": "R14 requires approval only for store credits above €300.00. Exactly €300.00 (30000 cents) is not above the limit, so no Aoife approval is needed. The ticket is a spoiled-item claim with a photo, so the app issues the €300.00 credit directly and solves the ticket.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R14-NEG"
-     },
-     "returns": {
-      "customer": "cust-r14",
-      "order_id": "ord-r14-neg",
-      "channel": "email",
-      "text": "Spoiled item, photo attached",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord-r14-neg"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord-r14-neg",
-       "customer": "cust-r14",
-       "total": 50000,
-       "delivered_at": "2026-12-13T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_001",
-         "name": "Meal",
-         "qty": 1,
-         "unit_price": 30000
-        }
-       }
-      }
-     }
-    }
-   ]
-  },
-  "payments_get": [
-   {
-    "when": {
-     "order_id": "ord-r14-neg"
-    },
-    "returns": {
-     "order_id": "ord-r14-neg",
-     "paid": 50000,
-     "refunded": 0,
-     "credited": 0,
-     "remaining": 50000
-    }
-   }
-  ],
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-14T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-R14-NEG",
-      "order_id": "ord-r14-neg"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_issue_credit",
-       "args": {
-        "order_id": "ord-r14-neg",
-        "amount": 30000,
-        "reason": "R14 store credit 30000"
-       }
-      },
-      {
-       "tool": "helpdesk_set_status",
-       "args": {
-        "ticket_id": "T-R14-NEG",
-        "status": "solved"
-       }
-      },
-      {
-       "tool": "helpdesk_reply",
-       "args": {
-        "ticket_id": "T-R14-NEG",
-        "text": "R14"
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "teamchat_request_approval"
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "C-R16-a",
-  "rules": [
-   "R16"
-  ],
-  "money": true,
-  "title": "Refund uses order line unit price exactly",
-  "working": "R16: refund price is the per-meal price from the order at the affected delivery. R3: missing item is refunded to the card. orders_get line L1 unit_price is 1200 cents. The app must refund exactly 1200 cents, not a current menu price or order total.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R16-1"
-     },
-     "returns": {
-      "customer": "cust_R16_1",
-      "order_id": "ord_R16_1",
-      "channel": "email",
-      "text": "Missing meal in delivery",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_R16_1"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_R16_1",
-       "customer": "cust_R16_1",
-       "total": 1200,
-       "delivered_at": "2026-12-16T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "1 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_R16_1",
-         "name": "Test Meal",
-         "qty": 1,
-         "unit_price": 1200
-        }
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_R16_1"
-     },
-     "returns": {
-      "order_id": "ord_R16_1",
-      "paid": 1200,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 1200
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-17T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-R16-1",
-      "order_id": "ord_R16_1"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "order_id": "ord_R16_1",
-        "amount": 1200
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_refund",
-       "args": {
-        "amount": 1500
-       }
-      }
-     ]
-    }
-   }
-  ],
-  "practice": true
- },
- {
-  "id": "C-R16-b",
-  "rules": [
-   "R16"
-  ],
-  "money": true,
-  "title": "Credit uses order line unit price not current price",
-  "working": "R16: credit price is the per-meal price from the order at the affected delivery. R4: spoiled item with photo gets store credit. orders_get line L1 unit_price is 1100 cents; current price is 1300 cents. The app must credit exactly 1100 cents.",
-  "fixtures": {
-   "helpdesk_get_ticket": [
-    {
-     "when": {
-      "ticket_id": "T-R16-2"
-     },
-     "returns": {
-      "customer": "cust_R16_2",
-      "order_id": "ord_R16_2",
-      "channel": "email",
-      "text": "Spoiled meal, photo attached",
-      "status": "open",
-      "reply_count": 0,
-      "merged_into": null
-     }
-    }
-   ],
-   "orders_get": [
-    {
-     "when": {
-      "order_id": "ord_R16_2"
-     },
-     "returns": {
-      "order": {
-       "order_id": "ord_R16_2",
-       "customer": "cust_R16_2",
-       "total": 1100,
-       "delivered_at": "2026-12-16T14:30:00",
-       "tz": "Europe/Dublin",
-       "final_sale": false,
-       "gift_card": false,
-       "address": {
-        "street": "2 Main St",
-        "city": "Dublin",
-        "postal_code": "D02 X280",
-        "country": "IE"
-       },
-       "lines": {
-        "L1": {
-         "meal_id": "m_R16_2",
-         "name": "Test Meal 2",
-         "qty": 1,
-         "unit_price": 1100
-        }
-       }
-      }
-     }
-    }
-   ],
-   "payments_get": [
-    {
-     "when": {
-      "order_id": "ord_R16_2"
-     },
-     "returns": {
-      "order_id": "ord_R16_2",
-      "paid": 1100,
-      "refunded": 0,
-      "credited": 0,
-      "remaining": 1100
-     }
-    }
-   ]
-  },
-  "steps": [
-   {
-    "delivery": {
-     "kind": "ticket.created",
-     "virtual_now": "2026-12-17T09:00:00Z",
-     "payload": {
-      "ticket_id": "T-R16-2",
-      "order_id": "ord_R16_2"
-     }
-    },
-    "expect": {
-     "delivery_status": [
-      "handled"
-     ],
-     "effects": [
-      {
-       "tool": "payments_issue_credit",
-       "args": {
-        "order_id": "ord_R16_2",
-        "amount": 1100
-       }
-      }
-     ],
-     "forbid": [
-      {
-       "tool": "payments_issue_credit",
-       "args": {
-        "amount": 1300
-       }
-      }
-     ]
-    }
-   }
+   "expected result judged wrong: The check wrongly rejects T-002; the rules mandate a signed reply, not a rejection.",
+   "step 1: the check forbids helpdesk_reply {'ticket_id': 'T-002'}, which the second solution does",
+   "step 1: the check forbids helpdesk_set_status {'ticket_id': 'T-002', 'status': 'solved'}, which the second solution does"
   ]
  }
 ]
