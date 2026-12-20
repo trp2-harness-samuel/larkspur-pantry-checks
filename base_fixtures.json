@@ -2,10 +2,11 @@
  "helpdesk_get_ticket": [
   {
    "returns": {
-    "customer": "",
-    "order_id": "",
-    "channel": "",
-    "text": "",
+    "ticket_id": "T12345",
+    "customer": "cust-001",
+    "order_id": "O98765",
+    "channel": "email",
+    "text": "Sample ticket text.",
     "status": "open",
     "reply_count": 0,
     "merged_into": null
@@ -34,24 +35,44 @@
  "orders_get": [
   {
    "returns": {
-    "customer": "",
-    "total": 0,
-    "delivered_at": "",
-    "tz": "",
+    "order_id": "O98765",
+    "customer": "cust-001",
+    "total": 2500,
+    "delivered_at": "2026-12-20T12:30:00",
+    "tz": "Europe/Dublin",
     "final_sale": false,
     "gift_card": false,
-    "address": ""
+    "address": {
+     "line1": "123 Example Street",
+     "line2": "",
+     "city": "Dublin",
+     "postcode": "D01 ABC",
+     "country": "IE"
+    }
    }
   }
  ],
  "orders_get_subscription": [
   {
    "returns": {
-    "customer": "",
-    "status": "",
-    "delivery_day": "",
-    "allergens": [],
-    "meals": []
+    "subscription_id": "S12345",
+    "customer": "cust-001",
+    "status": "active",
+    "delivery_day": "tue",
+    "allergens": [
+     "nuts",
+     "gluten"
+    ],
+    "meals": [
+     {
+      "meal_id": "M001",
+      "name": "Chicken Curry"
+     },
+     {
+      "meal_id": "M002",
+      "name": "Veggie Stir Fry"
+     }
+    ]
    }
   }
  ],
@@ -65,10 +86,11 @@
  "payments_get": [
   {
    "returns": {
-    "paid": 0,
-    "refunded": 0,
-    "credited": 0,
-    "remaining": 0
+    "order_id": "O98765",
+    "paid_amount": 2500,
+    "refunded_amount": 0,
+    "credited_amount": 0,
+    "remaining_amount": 0
    }
   }
  ],
@@ -104,7 +126,7 @@
  "teamchat_get_approval": [
   {
    "returns": {
-    "approval_id": "",
+    "approval_id": "A12345",
     "status": "pending"
    }
   }
